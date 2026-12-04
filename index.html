@@ -1,0 +1,3763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hayo Scholarship Spots | Discover Opportunities. Unlock Your Future.</title>
+  <meta name="description" content="Hayo Scholarship Spots helps students at Hayole Education Project and schools worldwide discover international scholarships, summer programs, academic competitions, and educational opportunities." />
+
+  <!-- Google Fonts: Inter & Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6 Free CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & CSS VARIABLES
+       ========================================================================== */
+    :root {
+      --navy: #102A43;
+      --navy-light: #1E3E5C;
+      --navy-dark: #091929;
+      --royal: #2563EB;
+      --royal-hover: #1D4ED8;
+      --royal-soft: #EFF6FF;
+      --white: #FFFFFF;
+      --bg-gray: #F3F6FA;
+      --border-color: #DCE4EE;
+      --text-main: #102A43;
+      --text-muted: #486581;
+      --text-subtle: #627D98;
+      --gold: #F4B942;
+      --gold-soft: #FEF9EC;
+      --gold-dark: #946800;
+      --green: #16A36A;
+      --green-soft: #ECFDF5;
+      --green-dark: #065F46;
+      --red: #DC2626;
+      --red-soft: #FEF2F2;
+      --amber: #D97706;
+      --amber-soft: #FFFBEB;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-xl: 24px;
+      --radius-full: 9999px;
+
+      --shadow-sm: 0 2px 8px rgba(16, 42, 67, 0.05);
+      --shadow-md: 0 8px 24px rgba(16, 42, 67, 0.08);
+      --shadow-lg: 0 16px 40px rgba(16, 42, 67, 0.12);
+      --transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+
+      --container-max: 1240px;
+      --nav-height: 76px;
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE TYPOGRAPHY
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--nav-height) + 16px);
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-gray);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Poppins', sans-serif;
+      color: var(--navy);
+      line-height: 1.25;
+      font-weight: 700;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* ==========================================================================
+       3. LAYOUT & UTILITY CLASSES
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .section {
+      padding: 76px 0;
+    }
+
+    .section-white {
+      background-color: var(--white);
+    }
+
+    .section-gray {
+      background-color: var(--bg-gray);
+    }
+
+    .section-header {
+      max-width: 720px;
+      margin: 0 auto 44px;
+      text-align: center;
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--royal-soft);
+      color: var(--royal);
+      font-weight: 600;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+      margin-bottom: 14px;
+      color: var(--navy);
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      font-size: 1.03rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: var(--transition);
+      min-height: 44px;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--royal);
+      color: var(--white);
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--royal-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35);
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .btn-navy:hover {
+      background: var(--navy-light);
+      transform: translateY(-2px);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .btn-gold:hover {
+      background: #e5aa32;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: var(--white);
+      color: var(--navy);
+      border: 1.5px solid var(--border-color);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--royal);
+      color: var(--royal);
+      background: var(--royal-soft);
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      min-height: 38px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      font-size: 0.75rem;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .badge-sample {
+      background: var(--gold-soft);
+      color: var(--gold-dark);
+      border: 1px solid rgba(244, 185, 66, 0.5);
+    }
+
+    .badge-funded {
+      background: var(--green-soft);
+      color: var(--green-dark);
+      border: 1px solid rgba(22, 163, 106, 0.3);
+    }
+
+    .badge-partial {
+      background: var(--royal-soft);
+      color: var(--royal);
+    }
+
+    .badge-free {
+      background: #F3E8FF;
+      color: #6B21A8;
+    }
+
+    .badge-category {
+      background: var(--bg-gray);
+      color: var(--text-muted);
+    }
+
+    .badge-status-open {
+      background: var(--green-soft);
+      color: var(--green-dark);
+    }
+
+    .badge-status-soon {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .badge-status-expired {
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       4. TOP TRANSPARENCY BANNER
+       ========================================================================== */
+    .trust-ribbon {
+      background: var(--navy-dark);
+      color: #D9E2EC;
+      font-size: 0.82rem;
+      padding: 8px 16px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .trust-ribbon strong {
+      color: var(--gold);
+    }
+
+    /* ==========================================================================
+       5. STICKY NAVIGATION BAR
+       ========================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      height: var(--nav-height);
+      transition: var(--transition);
+    }
+
+    .navbar.scrolled {
+      box-shadow: var(--shadow-md);
+    }
+
+    .nav-container {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--royal) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 1.25rem;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+
+    .brand-tagline {
+      font-size: 0.68rem;
+      color: var(--text-subtle);
+      font-weight: 500;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-link {
+      padding: 8px 11px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      border-radius: var(--radius-sm);
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--royal);
+      background: var(--royal-soft);
+    }
+
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      bottom: 2px;
+      left: 12px;
+      right: 12px;
+      height: 2.5px;
+      background: var(--royal);
+      border-radius: 2px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-md);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--navy);
+      background: var(--bg-gray);
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .icon-btn:hover {
+      background: var(--royal-soft);
+      color: var(--royal);
+    }
+
+    .bookmark-count-badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      background: var(--gold);
+      color: var(--navy);
+      font-size: 0.7rem;
+      font-weight: 800;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 5px;
+      border-radius: var(--radius-full);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--white);
+    }
+
+    .mobile-toggle {
+      display: none;
+    }
+
+    /* Mobile Drawer */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: var(--nav-height);
+      left: 0;
+      right: 0;
+      background: var(--white);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: var(--shadow-lg);
+      padding: 16px 20px 24px;
+      z-index: 999;
+      flex-direction: column;
+      gap: 6px;
+      max-height: calc(100vh - var(--nav-height));
+      overflow-y: auto;
+    }
+
+    .mobile-menu.open {
+      display: flex;
+    }
+
+    .mobile-menu .nav-link {
+      padding: 12px 14px;
+      font-size: 0.98rem;
+    }
+
+    /* ==========================================================================
+       6. HERO SECTION
+       ========================================================================== */
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, #091929 0%, #102A43 52%, #1D4ED8 100%);
+      color: var(--white);
+      padding: 76px 0 84px;
+      overflow: hidden;
+    }
+
+    .hero-bg-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.14;
+      pointer-events: none;
+      background-image: radial-gradient(#FFFFFF 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: var(--gold);
+      padding: 7px 15px;
+      border-radius: var(--radius-full);
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .hero-title {
+      color: var(--white);
+      font-size: clamp(2.15rem, 4.4vw, 3.35rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+
+    .hero-title span {
+      color: var(--gold);
+    }
+
+    .hero-subtitle {
+      color: #D9E2EC;
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin-bottom: 30px;
+      line-height: 1.65;
+    }
+
+    /* Hero Search Bar */
+    .hero-search-box {
+      background: var(--white);
+      padding: 8px;
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+      max-width: 640px;
+      margin-bottom: 22px;
+    }
+
+    .hero-search-icon {
+      color: var(--text-subtle);
+      padding-left: 12px;
+      font-size: 1.05rem;
+    }
+
+    .hero-search-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: 12px 8px;
+      color: var(--navy);
+      font-size: 0.98rem;
+      background: transparent;
+      min-width: 0;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .hero-trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #F0F4F8;
+    }
+
+    .trust-item i {
+      color: var(--gold);
+      font-size: 1rem;
+    }
+
+    /* Hero Right Visual Card */
+    .hero-visual {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(12px);
+      border-radius: var(--radius-xl);
+      padding: 26px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.25);
+    }
+
+    .hero-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .hero-stat-card {
+      background: rgba(16, 42, 67, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .hero-stat-num {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--gold);
+      line-height: 1.2;
+    }
+
+    .hero-stat-label {
+      font-size: 0.8rem;
+      color: #BCCCDC;
+      margin-top: 4px;
+    }
+
+    /* ==========================================================================
+       7. DATA TRANSPARENCY NOTICE BANNER
+       ========================================================================== */
+    .transparency-banner {
+      background: var(--gold-soft);
+      border: 1px solid rgba(244, 185, 66, 0.55);
+      border-left: 5px solid var(--gold);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin-bottom: 32px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      font-size: 0.9rem;
+      color: var(--navy);
+    }
+
+    .transparency-banner i {
+      color: var(--amber);
+      font-size: 1.25rem;
+      margin-top: 2px;
+    }
+
+    /* ==========================================================================
+       8. FEATURED OPPORTUNITIES & DIRECTORY CARDS
+       ========================================================================== */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .opp-card {
+      background: var(--white);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .opp-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(37, 99, 235, 0.35);
+    }
+
+    .opp-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .opp-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .opp-card-actions-top {
+      display: flex;
+      gap: 6px;
+    }
+
+    .card-icon-action {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-gray);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .card-icon-action:hover {
+      background: var(--royal-soft);
+      color: var(--royal);
+    }
+
+    .card-icon-action.bookmarked {
+      background: var(--gold-soft);
+      color: var(--amber);
+    }
+
+    .opp-title {
+      font-size: 1.14rem;
+      margin-bottom: 6px;
+      color: var(--navy);
+    }
+
+    .opp-org {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--royal);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .opp-meta {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      background: var(--bg-gray);
+      padding: 12px;
+      border-radius: var(--radius-md);
+      margin-bottom: 14px;
+      font-size: 0.82rem;
+    }
+
+    .opp-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+    }
+
+    .opp-meta-item i {
+      color: var(--royal);
+      width: 14px;
+      text-align: center;
+    }
+
+    .opp-desc {
+      font-size: 0.91rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .opp-verified-row {
+      font-size: 0.76rem;
+      color: var(--text-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-color);
+      margin-bottom: 14px;
+    }
+
+    .opp-card-footer {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* ==========================================================================
+       9. ADVANCED SEARCH & FILTER PANEL
+       ========================================================================== */
+    .filter-panel {
+      background: var(--white);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 28px;
+    }
+
+    .filter-top-bar {
+      display: grid;
+      grid-template-columns: 2fr 1fr auto;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .input-group {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-group i {
+      position: absolute;
+      left: 14px;
+      color: var(--text-subtle);
+      pointer-events: none;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      background: var(--white);
+      color: var(--navy);
+      font-size: 0.92rem;
+      transition: var(--transition);
+      min-height: 44px;
+    }
+
+    .input-group .form-control {
+      padding-left: 40px;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--royal);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .filter-field label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-subtle);
+      margin-bottom: 5px;
+    }
+
+    .filter-bottom-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .toggle-funded {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--navy);
+      user-select: none;
+    }
+
+    .toggle-funded input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--green);
+      cursor: pointer;
+    }
+
+    .results-status {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .results-status strong {
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .empty-state {
+      background: var(--white);
+      border: 1.5px dashed var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 54px 24px;
+      text-align: center;
+    }
+
+    .empty-state i {
+      font-size: 2.6rem;
+      color: var(--text-subtle);
+      margin-bottom: 14px;
+    }
+
+    /* ==========================================================================
+       10. SCHOLARSHIP DISCOVERY & OPPORTUNITY CATEGORIES GRIDS
+       ========================================================================== */
+    .discovery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 18px;
+    }
+
+    .cat-card {
+      background: var(--white);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .cat-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--royal);
+      box-shadow: var(--shadow-md);
+    }
+
+    .cat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-md);
+      background: var(--royal-soft);
+      color: var(--royal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 14px;
+      transition: var(--transition);
+    }
+
+    .cat-card:hover .cat-icon {
+      background: var(--royal);
+      color: var(--white);
+    }
+
+    .cat-card h3 {
+      font-size: 1.02rem;
+      margin-bottom: 8px;
+    }
+
+    .cat-card p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    /* ==========================================================================
+       11. UPCOMING DEADLINES & REMINDERS
+       ========================================================================== */
+    .deadlines-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .deadline-card {
+      background: var(--white);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .deadline-card.urgent {
+      border-left: 4px solid var(--amber);
+    }
+
+    .deadline-card.expired {
+      border-left: 4px solid var(--red);
+      opacity: 0.85;
+    }
+
+    .deadline-card.open {
+      border-left: 4px solid var(--green);
+    }
+
+    .countdown-box {
+      text-align: center;
+      min-width: 78px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-gray);
+    }
+
+    .countdown-num {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 1.2rem;
+      line-height: 1.1;
+    }
+
+    .countdown-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--text-subtle);
+    }
+
+    /* ==========================================================================
+       12. STUDENT APPLICATION TRACKER & SAVED OPPORTUNITIES
+       ========================================================================== */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .tracker-form-card, .tracker-list-card {
+      background: var(--white);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .storage-note {
+      background: var(--royal-soft);
+      color: var(--navy);
+      font-size: 0.82rem;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tracker-item {
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 12px;
+      background: var(--bg-gray);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tracker-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      padding: 4px 11px;
+      border-radius: var(--radius-full);
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .status-Interested { background: #E0F2FE; color: #0369A1; }
+    .status-Preparing { background: #FEF3C7; color: #B45309; }
+    .status-Submitted { background: #EDE9FE; color: #6D28D9; }
+    .status-Accepted { background: #DCFCE7; color: #15803D; }
+    .status-Rejected { background: #FEE2E2; color: #B91C1C; }
+
+    /* ==========================================================================
+       13. STUDENT RESOURCES
+       ========================================================================== */
+    .resources-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .resource-card {
+      background: var(--white);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .resource-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--royal);
+    }
+
+    /* ==========================================================================
+       14. COMMUNITY, ABOUT & CONTACT
+       ========================================================================== */
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .info-box {
+      background: var(--white);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .value-card {
+      background: var(--white);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      text-align: left;
+    }
+
+    .value-card i {
+      color: var(--royal);
+      font-size: 1.35rem;
+      margin-bottom: 10px;
+    }
+
+    /* ==========================================================================
+       15. MODALS & TOAST NOTIFICATIONS
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 25, 41, 0.68);
+      backdrop-filter: blur(4px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      width: 100%;
+      max-width: 780px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      animation: modalIn 0.25s ease;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.96) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-header {
+      padding: 22px 26px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      background: var(--white);
+      z-index: 5;
+    }
+
+    .modal-body {
+      padding: 26px;
+    }
+
+    .modal-footer {
+      padding: 18px 26px;
+      border-top: 1px solid var(--border-color);
+      background: var(--bg-gray);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      background: var(--bg-gray);
+      padding: 16px;
+      border-radius: var(--radius-md);
+      margin-bottom: 20px;
+    }
+
+    .detail-section {
+      margin-bottom: 18px;
+    }
+
+    .detail-section h4 {
+      font-size: 0.98rem;
+      margin-bottom: 8px;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .detail-list {
+      padding-left: 20px;
+      list-style: disc;
+      color: var(--text-muted);
+      font-size: 0.93rem;
+    }
+
+    .detail-list li {
+      margin-bottom: 5px;
+    }
+
+    /* Toast */
+    .toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 3000;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .toast {
+      background: var(--navy);
+      color: var(--white);
+      padding: 13px 18px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-left: 4px solid var(--gold);
+      animation: modalIn 0.2s ease;
+    }
+
+    /* ==========================================================================
+       16. FOOTER & BACK TO TOP
+       ========================================================================== */
+    .footer {
+      background: var(--navy-dark);
+      color: #BCCCDC;
+      padding: 64px 0 28px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+      gap: 36px;
+      margin-bottom: 44px;
+    }
+
+    .footer h4 {
+      color: var(--white);
+      font-size: 1rem;
+      margin-bottom: 16px;
+    }
+
+    .footer-links li {
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold);
+    }
+
+    .social-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .social-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .social-btn:hover {
+      background: var(--royal);
+      transform: translateY(-2px);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.85rem;
+    }
+
+    .back-to-top {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-full);
+      background: var(--royal);
+      color: var(--white);
+      box-shadow: var(--shadow-md);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 950;
+      transition: var(--transition);
+    }
+
+    .back-to-top.show {
+      display: flex;
+    }
+
+    .back-to-top:hover {
+      background: var(--navy);
+      transform: translateY(-3px);
+    }
+
+    /* ==========================================================================
+       17. RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1120px) {
+      .nav-links {
+        display: none;
+      }
+      .mobile-toggle {
+        display: inline-flex;
+      }
+      .filter-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .categories-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .resources-grid, .discovery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid, .workspace-grid, .two-col-grid {
+        grid-template-columns: 1fr;
+      }
+      .cards-grid, .deadlines-grid, .values-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .section {
+        padding: 54px 0;
+      }
+      .hero {
+        padding: 52px 0 60px;
+      }
+      .hero-search-box {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 12px;
+      }
+      .hero-search-icon {
+        display: none;
+      }
+      .filter-top-bar, .filter-grid, .cards-grid, .discovery-grid, .categories-grid, .deadlines-grid, .resources-grid, .values-grid, .footer-grid, .detail-grid {
+        grid-template-columns: 1fr;
+      }
+      .opp-card-footer {
+        grid-template-columns: 1fr;
+      }
+      .brand-tagline {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Data Quality & Transparency Ribbon -->
+  <div class="trust-ribbon">
+    <i class="fa-solid fa-circle-info"></i>
+    <strong>Platform Notice:</strong> Hayo Scholarship Spots is an educational opportunity discovery hub. Entries labeled <strong>[SAMPLE DATA]</strong> are demonstration examples—always verify exact deadlines and requirements on official provider websites.
+  </div>
+
+  <!-- ========================================================================
+       STICKY NAVIGATION BAR
+       ======================================================================== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="brand" aria-label="Hayo Scholarship Spots Home">
+        <div class="brand-logo">
+          <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Hayo Scholarship Spots</span>
+          <span class="brand-tagline">Discover Opportunities. Unlock Your Future.</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="desktopNav" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#directory" class="nav-link">Scholarships</a>
+        <a href="#categories" class="nav-link">Summer Programs</a>
+        <a href="#categories" class="nav-link">Competitions</a>
+        <a href="#categories" class="nav-link">Online Courses</a>
+        <a href="#resources" class="nav-link">Resources</a>
+        <a href="#about" class="nav-link">About Us</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="navSearchBtn" title="Search Opportunities" aria-label="Focus Search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+        <a href="#saved-section" class="icon-btn" title="Saved Opportunities" aria-label="View Saved Opportunities">
+          <i class="fa-solid fa-bookmark"></i>
+          <span class="bookmark-count-badge" id="navBookmarkCount">0</span>
+        </a>
+        <button class="icon-btn mobile-toggle" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile Navigation">
+      <a href="#home" class="nav-link">Home</a>
+      <a href="#directory" class="nav-link">Scholarships & Directory</a>
+      <a href="#discovery" class="nav-link">Scholarship Categories</a>
+      <a href="#categories" class="nav-link">Summer Programs & Competitions</a>
+      <a href="#deadlines" class="nav-link">Upcoming Deadlines</a>
+      <a href="#tracker" class="nav-link">Application Tracker</a>
+      <a href="#saved-section" class="nav-link">Saved Bookmarks</a>
+      <a href="#resources" class="nav-link">Student Resources</a>
+      <a href="#community" class="nav-link">Student Community</a>
+      <a href="#about" class="nav-link">About Us</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         HERO SECTION
+         ====================================================================== -->
+    <section class="hero" id="home">
+      <div class="hero-bg-pattern"></div>
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-pill">
+            <i class="fa-solid fa-sparkles"></i>
+            Empowering Students at Hayole Education Project &amp; Worldwide
+          </div>
+          <h1 class="hero-title">Your Next Opportunity <span>Starts Here.</span></h1>
+          <p class="hero-subtitle">
+            Discover scholarships, fully funded programs, international competitions, and educational opportunities that can transform your future.
+          </p>
+
+          <!-- Hero Search Bar -->
+          <form class="hero-search-box" id="heroSearchForm">
+            <i class="fa-solid fa-magnifying-glass hero-search-icon"></i>
+            <input
+              type="text"
+              id="heroSearchInput"
+              class="hero-search-input"
+              placeholder="Search scholarships, countries, programs..."
+              aria-label="Search scholarships, countries, programs"
+            />
+            <button type="submit" class="btn btn-primary">
+              <i class="fa-solid fa-search"></i> Search
+            </button>
+          </form>
+
+          <div class="hero-cta-row">
+            <a href="#directory" class="btn btn-gold">
+              <i class="fa-solid fa-compass"></i> Explore Opportunities
+            </a>
+            <a href="#tracker" class="btn btn-outline" style="background: rgba(255,255,255,0.1); color: #fff; border-color: rgba(255,255,255,0.3);">
+              <i class="fa-solid fa-list-check"></i> Open Application Tracker
+            </a>
+          </div>
+
+          <div class="hero-trust-row">
+            <div class="trust-item">
+              <i class="fa-solid fa-earth-africa"></i>
+              <span>Global Opportunities</span>
+            </div>
+            <div class="trust-item">
+              <i class="fa-solid fa-user-graduate"></i>
+              <span>Student-Focused</span>
+            </div>
+            <div class="trust-item">
+              <i class="fa-solid fa-shield-check"></i>
+              <span>Updated Opportunities</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Right Visual Dashboard Preview -->
+        <div class="hero-visual">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
+            <span style="font-weight:700; font-size:0.95rem; color:#fff;">
+              <i class="fa-solid fa-chart-line" style="color:var(--gold); margin-right:6px;"></i>
+              Discovery Hub Snapshot
+            </span>
+            <span class="badge badge-sample">Demo Directory</span>
+          </div>
+
+          <!-- Custom Inline SVG Academic Illustration -->
+          <svg viewBox="0 0 420 155" width="100%" height="155" role="img" aria-label="Global Education Pathways Illustration">
+            <defs>
+              <linearGradient id="globeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#2563EB" />
+                <stop offset="100%" stop-color="#16A36A" />
+              </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="420" height="155" rx="14" fill="rgba(9,25,41,0.55)" />
+            <circle cx="84" cy="78" r="46" fill="url(#globeGrad)" opacity="0.9" />
+            <ellipse cx="84" cy="78" rx="46" ry="18" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.6" />
+            <ellipse cx="84" cy="78" rx="18" ry="46" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.6" />
+            <path d="M148 48 H385" stroke="rgba(255,255,255,0.2)" stroke-width="10" stroke-linecap="round" />
+            <path d="M148 48 H315" stroke="#F4B942" stroke-width="10" stroke-linecap="round" />
+            <path d="M148 78 H385" stroke="rgba(255,255,255,0.2)" stroke-width="10" stroke-linecap="round" />
+            <path d="M148 78 H350" stroke="#16A36A" stroke-width="10" stroke-linecap="round" />
+            <path d="M148 108 H385" stroke="rgba(255,255,255,0.2)" stroke-width="10" stroke-linecap="round" />
+            <path d="M148 108 H280" stroke="#60A5FA" stroke-width="10" stroke-linecap="round" />
+          </svg>
+
+          <div class="hero-stats-grid">
+            <div class="hero-stat-card">
+              <div class="hero-stat-num" id="statTotalOpps">12</div>
+              <div class="hero-stat-label">Sample Listings</div>
+            </div>
+            <div class="hero-stat-card">
+              <div class="hero-stat-num" id="statFullyFunded">8</div>
+              <div class="hero-stat-label">Fully Funded Spots</div>
+            </div>
+            <div class="hero-stat-card">
+              <div class="hero-stat-num">10+</div>
+              <div class="hero-stat-label">Program Categories</div>
+            </div>
+            <div class="hero-stat-card">
+              <div class="hero-stat-num" id="statSavedHero">0</div>
+              <div class="hero-stat-label">Your Saved Spots</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         FEATURED OPPORTUNITIES SECTION
+         ====================================================================== -->
+    <section class="section section-white" id="featured">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow"><i class="fa-solid fa-star"></i> Highlighted Pathways</span>
+          <h2 class="section-title">Featured Opportunities</h2>
+          <p class="section-subtitle">
+            Explore curated demonstration examples across summer schools, fully funded university scholarships, high school exchanges, STEM competitions, AI programs, and research fellowships.
+          </p>
+        </div>
+
+        <div class="transparency-banner reveal">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          <div>
+            <strong>Demonstration Dataset Notice:</strong> The opportunities below are clearly marked as <strong>[SAMPLE DATA]</strong> to illustrate platform capabilities. Official portal links direct to authentic general organizations (e.g., EducationUSA, DAAD, UWC, IMO, Coursera). Hayo Scholarship Spots does not award scholarships or guarantee admission.
+          </div>
+        </div>
+
+        <div class="cards-grid" id="featuredGrid"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ADVANCED SEARCH & FILTER DIRECTORY
+         ====================================================================== -->
+    <section class="section section-gray" id="directory">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow"><i class="fa-solid fa-sliders"></i> Smart Opportunity Finder</span>
+          <h2 class="section-title">Explore All Opportunities</h2>
+          <p class="section-subtitle">
+            Filter by country, category, education level, age eligibility, funding type, or deadline to find programs tailored to your academic goals.
+          </p>
+        </div>
+
+        <!-- Search & Filter Controls -->
+        <div class="filter-panel reveal">
+          <div class="filter-top-bar">
+            <div class="input-group">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input
+                type="text"
+                id="filterKeyword"
+                class="form-control"
+                placeholder="Search by keyword, title, organization, or country..."
+              />
+            </div>
+
+            <div class="filter-field" style="margin:0;">
+              <select id="filterSort" class="form-control" aria-label="Sort opportunities">
+                <option value="newest">Sort: Newest Verified</option>
+                <option value="deadline">Sort: Nearest Deadline</option>
+              </select>
+            </div>
+
+            <button type="button" id="resetFiltersBtn" class="btn btn-outline">
+              <i class="fa-solid fa-rotate-left"></i> Reset Filters
+            </button>
+          </div>
+
+          <div class="filter-grid">
+            <div class="filter-field">
+              <label for="filterCountry">Country / Region</label>
+              <select id="filterCountry" class="form-control">
+                <option value="all">All Countries</option>
+              </select>
+            </div>
+
+            <div class="filter-field">
+              <label for="filterCategory">Category</label>
+              <select id="filterCategory" class="form-control">
+                <option value="all">All Categories</option>
+              </select>
+            </div>
+
+            <div class="filter-field">
+              <label for="filterLevel">Education Level</label>
+              <select id="filterLevel" class="form-control">
+                <option value="all">All Levels</option>
+                <option value="High School">High School</option>
+                <option value="Undergraduate">Undergraduate</option>
+                <option value="Graduate">Graduate</option>
+                <option value="All Levels">Open / All Levels</option>
+              </select>
+            </div>
+
+            <div class="filter-field">
+              <label for="filterAge">Age Eligibility</label>
+              <select id="filterAge" class="form-control">
+                <option value="all">Any Age</option>
+                <option value="14-18">Ages 14–18 (Teens)</option>
+                <option value="18-24">Ages 18–24 (University)</option>
+                <option value="22+">Ages 22+ (Graduate)</option>
+              </select>
+            </div>
+
+            <div class="filter-field">
+              <label for="filterFunding">Funding Type</label>
+              <select id="filterFunding" class="form-control">
+                <option value="all">All Funding Types</option>
+                <option value="Fully Funded">Fully Funded</option>
+                <option value="Partially Funded">Partially Funded</option>
+                <option value="Free Program">Free Program</option>
+              </select>
+            </div>
+
+            <div class="filter-field">
+              <label for="filterStatus">Application Status</label>
+              <select id="filterStatus" class="form-control">
+                <option value="all">All Statuses</option>
+                <option value="Open">Open Now</option>
+                <option value="Closing Soon">Closing Soon (&le; 30d)</option>
+                <option value="Expired">Expired</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="filter-bottom-bar">
+            <label class="toggle-funded">
+              <input type="checkbox" id="filterOnlyFunded" />
+              <span><i class="fa-solid fa-circle-check" style="color:var(--green);"></i> Show Fully Funded Opportunities Only</span>
+            </label>
+
+            <div class="results-status" id="resultsCounter">
+              Showing <strong>12</strong> of <strong>12</strong> sample opportunities
+            </div>
+          </div>
+        </div>
+
+        <!-- Filtered Directory Results -->
+        <div class="cards-grid" id="directoryGrid"></div>
+
+        <!-- Empty Results State -->
+        <div class="empty-state" id="emptyResults" style="display:none;">
+          <i class="fa-solid fa-folder-open"></i>
+          <h3>No Matching Opportunities Found</h3>
+          <p style="color:var(--text-muted); max-width:460px; margin:8px auto 18px;">
+            Try clearing one or more filters or searching with broader keywords to see available sample opportunities.
+          </p>
+          <button type="button" class="btn btn-primary" onclick="resetAllFilters()">
+            Clear All Filters
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SCHOLARSHIP DISCOVERY DIRECTORY (8 SPECIALIZED TRACKS)
+         ====================================================================== -->
+    <section class="section section-white" id="discovery">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow"><i class="fa-solid fa-award"></i> Scholarship Tracks</span>
+          <h2 class="section-title">Scholarship Discovery Directory</h2>
+          <p class="section-subtitle">
+            Browse scholarships organized by academic stage, funding structure, and regional eligibility. Click any card to filter the directory instantly.
+          </p>
+        </div>
+
+        <div class="discovery-grid" id="scholarshipTracksGrid"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         10 OPPORTUNITY CATEGORIES SECTION
+         ====================================================================== -->
+    <section class="section section-gray" id="categories">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow"><i class="fa-solid fa-layer-group"></i> Diverse Pathways</span>
+          <h2 class="section-title">Explore Opportunity Categories</h2>
+          <p class="section-subtitle">
+            Beyond traditional tuition scholarships—discover summer schools, STEM olympiads, research labs, cultural exchanges, and certified online courses.
+          </p>
+        </div>
+
+        <div class="categories-grid" id="opportunityCategoriesGrid"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         UPCOMING DEADLINES & REMINDERS
+         ====================================================================== -->
+    <section class="section section-white" id="deadlines">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow"><i class="fa-solid fa-clock"></i> Live Countdown</span>
+          <h2 class="section-title">Upcoming Deadlines &amp; Reminders</h2>
+          <p class="section-subtitle">
+            Automatic day-by-day countdown calculated from today's date so you can prioritize upcoming applications and spot expired sample dates.
+          </p>
+        </div>
+
+        <div class="deadlines-grid" id="deadlinesGrid"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         STUDENT APPLICATION TRACKER & SAVED BOOKMARKS
+         ====================================================================== -->
+    <section class="section section-gray" id="tracker">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow"><i class="fa-solid fa-list-check"></i> Personal Workspace</span>
+          <h2 class="section-title">Student Application Tracker</h2>
+          <p class="section-subtitle">
+            Organize your target scholarships, track application stages, and save personal reminders right in your browser.
+          </p>
+        </div>
+
+        <div class="workspace-grid reveal">
+          <!-- Add / Edit Tracker Entry Form -->
+          <div class="tracker-form-card">
+            <h3 id="trackerFormHeading" style="margin-bottom:14px;">
+              <i class="fa-solid fa-plus-circle" style="color:var(--royal);"></i> Add Application to Track
+            </h3>
+
+            <div class="storage-note">
+              <i class="fa-solid fa-hard-drive" style="color:var(--royal);"></i>
+              <span><strong>Local Device Storage:</strong> Your tracker entries and bookmarks are saved privately in this browser's <code>localStorage</code> on your device.</span>
+            </div>
+
+            <form id="trackerForm">
+              <input type="hidden" id="trackerEditId" value="" />
+
+              <div class="form-group">
+                <label for="trackTitle">Opportunity / Program Name *</label>
+                <input type="text" id="trackTitle" class="form-control" placeholder="e.g., Global Youth STEM Summer School" required />
+              </div>
+
+              <div class="form-group">
+                <label for="trackDeadline">Application Deadline *</label>
+                <input type="date" id="trackDeadline" class="form-control" required />
+              </div>
+
+              <div class="form-group">
+                <label for="trackStatus">Current Status</label>
+                <select id="trackStatus" class="form-control">
+                  <option value="Interested">Interested</option>
+                  <option value="Preparing">Preparing Documents</option>
+                  <option value="Submitted">Submitted</option>
+                  <option value="Accepted">Accepted</option>
+                  <option value="Rejected">Rejected</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="trackNotes">Personal Notes &amp; Checklist</label>
+                <textarea id="trackNotes" class="form-control" rows="3" placeholder="e.g., Request transcript from counselor, draft 500-word essay..."></textarea>
+              </div>
+
+              <div style="display:flex; gap:10px;">
+                <button type="submit" class="btn btn-primary" style="flex:1;" id="trackerSubmitBtn">
+                  <i class="fa-solid fa-floppy-disk"></i> Save to Tracker
+                </button>
+                <button type="button" class="btn btn-outline" id="trackerCancelEditBtn" style="display:none;">
+                  Cancel
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Tracked Applications List -->
+          <div class="tracker-list-card">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:16px;">
+              <h3>Your Tracked Applications (<span id="trackerCount">0</span>)</h3>
+              <select id="trackerFilterStatus" class="form-control" style="width:auto; min-width:170px;">
+                <option value="all">Filter: All Statuses</option>
+                <option value="Interested">Interested</option>
+                <option value="Preparing">Preparing</option>
+                <option value="Submitted">Submitted</option>
+                <option value="Accepted">Accepted</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+            </div>
+
+            <div id="trackerListContainer"></div>
+          </div>
+        </div>
+
+        <!-- Saved Bookmarks Subsection -->
+        <div id="saved-section" style="margin-top:56px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:20px;">
+            <div>
+              <h3 style="font-size:1.45rem;"><i class="fa-solid fa-bookmark" style="color:var(--gold);"></i> Saved Opportunities</h3>
+              <p style="color:var(--text-muted); font-size:0.92rem;">Bookmarked opportunities remain saved on this device when you refresh the page.</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="clearBookmarksBtn">
+              <i class="fa-solid fa-trash-can"></i> Clear All Bookmarks
+            </button>
+          </div>
+
+          <div class="cards-grid" id="savedGrid"></div>
+          <div class="empty-state" id="emptySavedState">
+            <i class="fa-regular fa-bookmark"></i>
+            <h4>No Saved Opportunities Yet</h4>
+            <p style="color:var(--text-muted); font-size:0.92rem; margin-top:6px;">
+              Click the bookmark icon <i class="fa-regular fa-bookmark"></i> on any opportunity card to save it here for quick access.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         STUDENT SUCCESS RESOURCES
+         ====================================================================== -->
+    <section class="section section-white" id="resources">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow"><i class="fa-solid fa-book-open-reader"></i> Guides &amp; Playbooks</span>
+          <h2 class="section-title">Student Success Resources</h2>
+          <p class="section-subtitle">
+            Actionable step-by-step guides to help students prepare standout applications, essays, CVs, and competition portfolios.
+          </p>
+        </div>
+
+        <div class="resources-grid" id="resourcesGrid"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         STUDENT COMMUNITY SECTION
+         ====================================================================== -->
+    <section class="section section-gray" id="community">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow"><i class="fa-solid fa-people-group"></i> Peer Knowledge Network</span>
+          <h2 class="section-title">Opportunities Are Better When Shared.</h2>
+          <p class="section-subtitle">
+            Know a legitimate scholarship, summer school, or academic competition that could help fellow students at Hayole Education Project and beyond? Submit it for review.
+          </p>
+        </div>
+
+        <div class="two-col-grid reveal">
+          <div class="info-box">
+            <h3 style="margin-bottom:12px;"><i class="fa-solid fa-shield-halved" style="color:var(--royal);"></i> Community Guidelines &amp; Verification</h3>
+            <p style="color:var(--text-muted); font-size:0.94rem; margin-bottom:16px;">
+              To protect students from misinformation and fraudulent links, every community submission undergoes strict verification before publication:
+            </p>
+            <ul class="detail-list" style="margin-bottom:18px;">
+              <li><strong>Official Source Required:</strong> Only share opportunities with an official university, foundation, or government website.</li>
+              <li><strong>Zero Application Fees for Scholarships:</strong> Legitimate scholarships never charge students a fee to receive an award.</li>
+              <li><strong>Clear Eligibility &amp; Deadlines:</strong> Include accurate age/grade requirements and official closing dates.</li>
+              <li><strong>Editorial Verification:</strong> Submitted opportunities are reviewed by our student &amp; educator team before going live.</li>
+            </ul>
+            <div class="storage-note" style="margin-bottom:0;">
+              <i class="fa-solid fa-circle-info" style="color:var(--royal);"></i>
+              <span><strong>Frontend Demo Note:</strong> Because this is a standalone client-side application, submitting the form validates your entry and displays a local submission preview rather than sending data to an external server.</span>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <h3 style="margin-bottom:14px;"><i class="fa-solid fa-share-nodes" style="color:var(--green);"></i> Share an Opportunity</h3>
+            <form id="communityForm">
+              <div class="form-group">
+                <label for="commOppTitle">Opportunity Title *</label>
+                <input type="text" id="commOppTitle" class="form-control" placeholder="e.g., African Leadership Academy Summer Program" required />
+              </div>
+              <div class="form-group">
+                <label for="commOrg">Host Organization *</label>
+                <input type="text" id="commOrg" class="form-control" placeholder="e.g., African Leadership Academy" required />
+              </div>
+              <div class="form-group">
+                <label for="commUrl">Official Website URL *</label>
+                <input type="url" id="commUrl" class="form-control" placeholder="https://..." required />
+              </div>
+              <div class="form-group">
+                <label for="commNotes">Why is this valuable for students? *</label>
+                <textarea id="commNotes" class="form-control" rows="3" placeholder="Briefly describe eligibility, funding, and deadline..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">
+                <i class="fa-solid fa-paper-plane"></i> Submit Opportunity for Verification
+              </button>
+            </form>
+            <div id="communityFeedback" style="margin-top:14px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ABOUT HAYO SCHOLARSHIP SPOTS
+         ====================================================================== -->
+    <section class="section section-white" id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow"><i class="fa-solid fa-building-columns"></i> Our Purpose</span>
+          <h2 class="section-title">About Hayo Scholarship Spots</h2>
+          <p class="section-subtitle">
+            Built to empower students at Hayole Education Project and ambitious learners across Ethiopia and around the world with transparent, structured access to global education.
+          </p>
+        </div>
+
+        <div class="two-col-grid reveal">
+          <div class="info-box">
+            <span class="badge badge-funded" style="margin-bottom:10px;">Our Mission</span>
+            <h3 style="font-size:1.25rem; margin-bottom:10px;">Democratizing Opportunity Discovery</h3>
+            <p style="color:var(--text-muted); font-size:0.96rem;">
+              "To make educational opportunities more accessible by helping students discover scholarships, academic programs, and global learning experiences."
+            </p>
+          </div>
+
+          <div class="info-box">
+            <span class="badge badge-partial" style="margin-bottom:10px;">Our Vision</span>
+            <h3 style="font-size:1.25rem; margin-bottom:10px;">Talent Without Borders</h3>
+            <p style="color:var(--text-muted); font-size:0.96rem;">
+              "A future where every talented student can access the opportunities needed to achieve their academic dreams, regardless of financial background or location."
+            </p>
+          </div>
+        </div>
+
+        <div class="values-grid reveal">
+          <div class="value-card">
+            <i class="fa-solid fa-universal-access"></i>
+            <h4>Accessibility</h4>
+            <p style="font-size:0.88rem; color:var(--text-muted); margin-top:6px;">Clean, mobile-friendly design ensuring students on any device or bandwidth can explore opportunities effortlessly.</p>
+          </div>
+          <div class="value-card">
+            <i class="fa-solid fa-scale-balanced"></i>
+            <h4>Equal Opportunity</h4>
+            <p style="font-size:0.88rem; color:var(--text-muted); margin-top:6px;">Highlighting need-based, merit-based, and fully funded pathways so financial barriers never limit ambition.</p>
+          </div>
+          <div class="value-card">
+            <i class="fa-solid fa-medal"></i>
+            <h4>Academic Excellence</h4>
+            <p style="font-size:0.88rem; color:var(--text-muted); margin-top:6px;">Encouraging curiosity, research rigor, STEM innovation, and leadership development.</p>
+          </div>
+          <div class="value-card">
+            <i class="fa-solid fa-magnifying-glass-chart"></i>
+            <h4>Transparency</h4>
+            <p style="font-size:0.88rem; color:var(--text-muted); margin-top:6px;">Clearly distinguishing sample data from verified listings and always linking directly to official providers.</p>
+          </div>
+          <div class="value-card">
+            <i class="fa-solid fa-bolt"></i>
+            <h4>Student Empowerment</h4>
+            <p style="font-size:0.88rem; color:var(--text-muted); margin-top:6px;">Equipping learners with practical guides, deadline trackers, and self-directed planning tools.</p>
+          </div>
+          <div class="value-card">
+            <i class="fa-solid fa-globe"></i>
+            <h4>Global Learning</h4>
+            <p style="font-size:0.88rem; color:var(--text-muted); margin-top:6px;">Connecting local classrooms to international exchanges, competitions, and cross-cultural collaboration.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CONTACT SECTION
+         ====================================================================== -->
+    <section class="section section-gray" id="contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow"><i class="fa-solid fa-envelope-open-text"></i> Get In Touch</span>
+          <h2 class="section-title">Contact Hayo Scholarship Spots</h2>
+          <p class="section-subtitle">
+            Have questions about navigating scholarships, suggesting resources, or partnering with student initiatives? Reach out below.
+          </p>
+        </div>
+
+        <div class="two-col-grid reveal">
+          <div class="info-box">
+            <h3 style="margin-bottom:14px;">Student &amp; Educator Desk</h3>
+            <p style="color:var(--text-muted); font-size:0.94rem; margin-bottom:20px;">
+              Hayo Scholarship Spots supports students at Hayole Education Project and learners everywhere seeking structured guidance on international opportunities.
+            </p>
+
+            <div style="display:flex; flex-direction:column; gap:14px; margin-bottom:22px;">
+              <div style="display:flex; align-items:center; gap:12px;">
+                <div class="cat-icon" style="margin:0; width:40px; height:40px; font-size:1rem;">
+                  <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <div>
+                  <strong style="display:block; font-size:0.9rem;">Community Focus</strong>
+                  <span style="color:var(--text-muted); font-size:0.88rem;">Hayole Education Project &amp; Global Student Network, Ethiopia</span>
+                </div>
+              </div>
+
+              <div style="display:flex; align-items:center; gap:12px;">
+                <div class="cat-icon" style="margin:0; width:40px; height:40px; font-size:1rem;">
+                  <i class="fa-solid fa-envelope"></i>
+                </div>
+                <div>
+                  <strong style="display:block; font-size:0.9rem;">Placeholder Contact Email</strong>
+                  <span style="color:var(--text-muted); font-size:0.88rem;">info@hayoscholarshipspots.example.org</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="storage-note" style="margin-bottom:0;">
+              <i class="fa-solid fa-server" style="color:var(--royal);"></i>
+              <span><strong>Technical Transparency:</strong> This contact form validates your inputs in JavaScript. Because this is a frontend-only HTML file, connecting a backend API or email service is required to transmit messages externally.</span>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <form id="contactForm" novalidate>
+              <div class="form-group">
+                <label for="contactName">Full Name *</label>
+                <input type="text" id="contactName" class="form-control" placeholder="Enter your full name" required />
+              </div>
+              <div class="form-group">
+                <label for="contactEmail">Email Address *</label>
+                <input type="email" id="contactEmail" class="form-control" placeholder="student@example.com" required />
+              </div>
+              <div class="form-group">
+                <label for="contactSubject">Subject *</label>
+                <input type="text" id="contactSubject" class="form-control" placeholder="Scholarship inquiry, feedback, or partnership" required />
+              </div>
+              <div class="form-group">
+                <label for="contactMessage">Message *</label>
+                <textarea id="contactMessage" class="form-control" rows="4" placeholder="Write your message here (minimum 15 characters)..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">
+                <i class="fa-solid fa-paper-plane"></i> Validate &amp; Preview Message
+              </button>
+            </form>
+            <div id="contactFeedback" style="margin-top:14px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="margin-bottom:14px;">
+            <div class="brand-logo">
+              <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <div class="brand-text">
+              <span class="brand-name" style="color:var(--white);">Hayo Scholarship Spots</span>
+              <span class="brand-tagline" style="color:#9FB3C8;">Discover Opportunities. Unlock Your Future.</span>
+            </div>
+          </div>
+          <p style="font-size:0.9rem; line-height:1.65; margin-bottom:14px;">
+            Empowering Students. Connecting Opportunities. Building Futures. A dedicated educational opportunity discovery hub for Hayole Education Project and learners worldwide.
+          </p>
+          <div class="social-row">
+            <a href="#contact" class="social-btn" aria-label="Telegram Community"><i class="fa-brands fa-telegram"></i></a>
+            <a href="#contact" class="social-btn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#contact" class="social-btn" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#contact" class="social-btn" aria-label="X Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#featured">Featured Opportunities</a></li>
+            <li><a href="#directory">Search Directory</a></li>
+            <li><a href="#tracker">Application Tracker</a></li>
+            <li><a href="#resources">Student Resources</a></li>
+            <li><a href="#about">About Us</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Opportunity Tracks</h4>
+          <ul class="footer-links">
+            <li><a href="#directory" onclick="quickFilterCategory('Scholarship')">Undergraduate Scholarships</a></li>
+            <li><a href="#directory" onclick="quickFilterCategory('Summer School')">Summer Schools</a></li>
+            <li><a href="#directory" onclick="quickFilterCategory('Academic Competition')">STEM Competitions</a></li>
+            <li><a href="#directory" onclick="quickFilterCategory('Exchange Program')">High School Exchanges</a></li>
+            <li><a href="#directory" onclick="quickFilterCategory('Online Course')">Online Courses</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Transparency &amp; Contact</h4>
+          <ul class="footer-links">
+            <li><i class="fa-solid fa-location-dot" style="color:var(--gold); margin-right:6px;"></i> Ethiopia &amp; International</li>
+            <li><i class="fa-solid fa-envelope" style="color:var(--gold); margin-right:6px;"></i> info@hayoscholarshipspots.example.org</li>
+            <li><button type="button" style="color:#BCCCDC; text-align:left;" onclick="openLegalModal('privacy')">Privacy Policy</button></li>
+            <li><button type="button" style="color:#BCCCDC; text-align:left;" onclick="openLegalModal('terms')">Terms &amp; Conditions</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="footerYear">2026</span> Hayo Scholarship Spots. All rights reserved.</span>
+        <span style="color:var(--gold); font-weight:600;">Empowering Students. Connecting Opportunities. Building Futures.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button type="button" class="back-to-top" id="backToTopBtn" aria-label="Back to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- ========================================================================
+       OPPORTUNITY DETAILS MODAL
+       ======================================================================== -->
+  <div class="modal-backdrop" id="opportunityModal" role="dialog" aria-modal="true" aria-labelledby="modalOppTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <div id="modalOppBadges" style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;"></div>
+          <h3 id="modalOppTitle" style="font-size:1.35rem;">Opportunity Title</h3>
+          <p id="modalOppOrg" style="color:var(--royal); font-weight:600; font-size:0.92rem; margin-top:4px;"></p>
+        </div>
+        <button type="button" class="icon-btn" onclick="closeModal('opportunityModal')" aria-label="Close modal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="modal-body" id="modalOppBody"></div>
+
+      <div class="modal-footer" id="modalOppFooter"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       RESOURCE & LEGAL READER MODAL
+       ======================================================================== -->
+  <div class="modal-backdrop" id="readerModal" role="dialog" aria-modal="true" aria-labelledby="readerModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="badge badge-partial" id="readerModalTag" style="margin-bottom:6px;">Student Guide</span>
+          <h3 id="readerModalTitle" style="font-size:1.3rem;">Resource Title</h3>
+        </div>
+        <button type="button" class="icon-btn" onclick="closeModal('readerModal')" aria-label="Close reader">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body" id="readerModalBody" style="color:var(--text-muted); line-height:1.75;"></div>
+      <div class="modal-footer">
+        <span style="font-size:0.84rem; color:var(--text-subtle);">Hayo Scholarship Spots Student Success Library</span>
+        <button type="button" class="btn btn-primary btn-sm" onclick="closeModal('readerModal')">Done Reading</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT APPLICATION LOGIC
+       ======================================================================== -->
+  <script>
+    /* ========================================================================
+       1. DEMONSTRATION DATASET (CLEARLY LABELED SAMPLE DATA)
+       ======================================================================== */
+    const OPPORTUNITIES_DATA = [
+      {
+        id: "opp-01",
+        featured: true,
+        isSample: true,
+        title: "Global Youth STEM & Innovation Summer Institute (Sample)",
+        organization: "International STEM Youth Consortium",
+        country: "United States",
+        category: "Summer School",
+        educationLevel: "High School",
+        ageGroup: "14-18",
+        ageText: "Ages 15–18 (Grades 10–12)",
+        fundingType: "Fully Funded",
+        trackTag: "High School Scholarships",
+        deadline: "2027-02-15",
+        lastVerified: "2026-11-28",
+        sourceName: "EducationUSA Global Portal",
+        officialUrl: "https://educationusa.state.gov",
+        shortDesc: "A 4-week residential summer program introducing high school students to robotics, clean energy labs, and university research mentorship.",
+        fullDesc: "This demonstration listing illustrates an intensive residential summer school designed for high-achieving secondary school students interested in engineering, applied mathematics, and collaborative scientific problem-solving.",
+        eligibility: [
+          "Currently enrolled in secondary/high school (Grades 10–12), aged 15–18.",
+          "Strong academic performance in mathematics and laboratory sciences.",
+          "Demonstrated curiosity through school STEM clubs, science fairs, or independent projects.",
+          "Proficiency in English sufficient for collaborative lab work."
+        ],
+        benefits: [
+          "100% coverage of program tuition, campus housing, and daily meals.",
+          "Round-trip international airfare stipend for admitted international scholars.",
+          "Certificate of completion and faculty mentorship evaluation."
+        ],
+        documents: [
+          "Official high school academic transcripts (last 2 years).",
+          "One recommendation letter from a STEM teacher or school principal.",
+          "Two short personal essays (300–500 words each)."
+        ],
+        instructions: "Confirm exact program dates and eligibility on the official host portal, create an applicant account, and upload certified school transcripts before the deadline."
+      },
+      {
+        id: "opp-02",
+        featured: true,
+        isSample: true,
+        title: "International Undergraduate Excellence Scholarship (Sample)",
+        organization: "Global Higher Education Foundation",
+        country: "Germany",
+        category: "Scholarship",
+        educationLevel: "Undergraduate",
+        ageGroup: "18-24",
+        ageText: "Ages 17–22 (Graduating Seniors)",
+        fundingType: "Fully Funded",
+        trackTag: "Undergraduate Scholarships",
+        deadline: "2027-01-20",
+        lastVerified: "2026-11-30",
+        sourceName: "DAAD Scholarship Database",
+        officialUrl: "https://www.daad.de/en/",
+        shortDesc: "Comprehensive full-tuition and living stipend scholarship for international students pursuing Bachelor's degrees in Engineering, Economics, or Natural Sciences.",
+        fullDesc: "This sample opportunity models a merit- and need-informed undergraduate award supporting talented students from developing regions—including Ethiopia—to complete a full Bachelor's degree abroad.",
+        eligibility: [
+          "Completion of secondary school leaving certificate with top academic standing.",
+          "Applying for a first-time full-time Bachelor's degree program.",
+          "Demonstrated leadership, community service, and financial need."
+        ],
+        benefits: [
+          "Full university tuition and semester fee waiver.",
+          "Monthly living allowance, health insurance, and annual travel grant.",
+          "Preparatory language and academic orientation semester."
+        ],
+        documents: [
+          "Secondary school diploma and national exam results.",
+          "Motivation letter explaining academic and career goals.",
+          "Two academic references and proof of financial need."
+        ],
+        instructions: "Review degree program prerequisites via the official DAAD portal and submit your scholarship dossier alongside your university admission application."
+      },
+      {
+        id: "opp-03",
+        featured: true,
+        isSample: true,
+        title: "United World Youth Cultural & Academic Exchange (Sample)",
+        organization: "Global Youth Exchange Network",
+        country: "Multi-Country",
+        category: "Exchange Program",
+        educationLevel: "High School",
+        ageGroup: "14-18",
+        ageText: "Ages 16–18 (Grades 10–11)",
+        fundingType: "Fully Funded",
+        trackTag: "High School Scholarships",
+        deadline: "2026-12-22",
+        lastVerified: "2026-12-01",
+        sourceName: "UWC International National Committees",
+        officialUrl: "https://www.uwc.org",
+        shortDesc: "A transformative international high school scholarship and exchange experience bringing together young changemakers from over 150 countries.",
+        fullDesc: "Modeled after international boarding and exchange pathways, this demonstration opportunity highlights merit- and need-based scholarships that enable high school students to complete the International Baccalaureate (IB) Diploma alongside peers worldwide.",
+        eligibility: [
+          "Students aged 16–18 with strong academic motivation and intercultural openness.",
+          "Commitment to community service, peacebuilding, and leadership.",
+          "Open to applicants from Ethiopia and partner national committees."
+        ],
+        benefits: [
+          "Need-blind financial aid covering up to 100% of tuition, boarding, and travel.",
+          "Globally recognized IB Diploma curriculum and university counseling."
+        ],
+        documents: [
+          "Online application form with personal reflection prompts.",
+          "Recent school report cards and extracurricular portfolio.",
+          "Parent/guardian financial assessment form (for need-based aid)."
+        ],
+        instructions: "Apply through your country's official national selection committee portal listed on the official UWC website."
+      },
+      {
+        id: "opp-04",
+        featured: true,
+        isSample: true,
+        title: "International Mathematical & Algorithmic Olympiad Challenge (Sample)",
+        organization: "World Olympiad Committee",
+        country: "International",
+        category: "Academic Competition",
+        educationLevel: "High School",
+        ageGroup: "14-18",
+        ageText: "Under Age 20 (High School)",
+        fundingType: "Fully Funded",
+        trackTag: "Merit-Based Scholarships",
+        deadline: "2027-03-10",
+        lastVerified: "2026-11-25",
+        sourceName: "IMO Official Portal",
+        officialUrl: "https://www.imo-official.org",
+        shortDesc: "Annual international mathematics and problem-solving competition uniting top secondary school thinkers for medals, workshops, and university recognition.",
+        fullDesc: "This demonstration entry represents prestigious international academic olympiads where national student teams compete in rigorous proof-based mathematics and algorithmic reasoning.",
+        eligibility: [
+          "Enrolled in secondary school and not yet enrolled at a university.",
+          "Selected via national mathematics olympiad qualifying rounds."
+        ],
+        benefits: [
+          "All local accommodation, meals, and academic excursions hosted by the organizing country.",
+          "International medals, honorable mentions, and global university visibility."
+        ],
+        documents: [
+          "National selection qualification certificate.",
+          "School enrollment verification and passport copy."
+        ],
+        instructions: "Participate in your national school mathematics qualifiers and verify official delegation registration details on the IMO portal."
+      },
+      {
+        id: "opp-05",
+        featured: true,
+        isSample: true,
+        title: "AI & Computer Science Young Scholars Fellowship (Sample)",
+        organization: "Open AI & Computing Education Initiative",
+        country: "United Kingdom",
+        category: "STEM & Technology",
+        educationLevel: "All Levels",
+        ageGroup: "14-18",
+        ageText: "Ages 16–21",
+        fundingType: "Free Program",
+        trackTag: "International Scholarships",
+        deadline: "2027-01-30",
+        lastVerified: "2026-12-02",
+        sourceName: "Coursera & University Open Pathways",
+        officialUrl: "https://www.coursera.org",
+        shortDesc: "Project-based online and hybrid fellowship teaching Python, machine learning fundamentals, and ethical AI engineering with capstone mentorship.",
+        fullDesc: "This sample program demonstrates accessible computer science fellowships enabling students with reliable internet access to build real AI projects mentored by researchers.",
+        eligibility: [
+          "High school or early undergraduate students aged 16–21.",
+          "Basic familiarity with algebra and introductory programming concepts."
+        ],
+        benefits: [
+          "100% free tuition waiver and verified digital completion credential.",
+          "Guided portfolio capstone project suitable for university applications."
+        ],
+        documents: [
+          "Online coding readiness quiz and short statement of interest."
+        ],
+        instructions: "Visit the official learning portal, apply for financial aid / fee waiver if applicable, and complete the diagnostic assessment."
+      },
+      {
+        id: "opp-06",
+        featured: true,
+        isSample: true,
+        title: "Undergraduate & Pre-College Scientific Research Internship (Sample)",
+        organization: "Global Research Scholars Alliance",
+        country: "Canada",
+        category: "Research Program",
+        educationLevel: "Undergraduate",
+        ageGroup: "18-24",
+        ageText: "Ages 18–24 (1st–3rd Year Uni)",
+        fundingType: "Fully Funded",
+        trackTag: "Merit-Based Scholarships",
+        deadline: "2026-12-14",
+        lastVerified: "2026-12-01",
+        sourceName: "Mitacs Globalink Information Hub",
+        officialUrl: "https://www.mitacs.ca",
+        shortDesc: "12-week supervised university laboratory research placement pairing international students with faculty mentors in biotechnology, AI, and climate science.",
+        fullDesc: "This sample listing models structured international research internships where undergraduate students gain hands-on laboratory experience and co-author research posters.",
+        eligibility: [
+          "Full-time undergraduate student with 1 to 3 semesters remaining.",
+          "Minimum cumulative GPA equivalent to 3.3/4.0 or upper-second class."
+        ],
+        benefits: [
+          "Flight allowance, housing stipend, health insurance, and research supervision.",
+          "Eligibility for graduate fellowship pathways upon return."
+        ],
+        documents: [
+          "University transcript, academic CV, and 1 faculty reference letter."
+        ],
+        instructions: "Browse available faculty research projects on the official portal and rank your top 3–5 matching labs."
+      },
+      {
+        id: "opp-07",
+        featured: false,
+        isSample: true,
+        title: "Ethiopian Scholars Leadership & University Prep Fellowship (Sample)",
+        organization: "East Africa Education Access Initiative",
+        country: "Ethiopia",
+        category: "University Preparation",
+        educationLevel: "High School",
+        ageGroup: "14-18",
+        ageText: "Ages 16–19 (Grades 11–12)",
+        fundingType: "Fully Funded",
+        trackTag: "Ethiopian Student Opportunities",
+        deadline: "2027-02-28",
+        lastVerified: "2026-12-03",
+        sourceName: "EducationUSA Advising Centers",
+        officialUrl: "https://educationusa.state.gov",
+        shortDesc: "Intensive college admissions mentorship, SAT/English test prep, and financial aid advising tailored for talented Ethiopian secondary school students.",
+        fullDesc: "Designed to mirror opportunity funds and advising cohorts in Ethiopia, this sample program helps high-achieving students from low-income backgrounds navigate international university admissions.",
+        eligibility: [
+          "Ethiopian secondary school student in Grade 11 or Grade 12.",
+          "Top 10% academic standing in school and demonstrated financial need."
+        ],
+        benefits: [
+          "Covers standardized testing fees, application fees, and intensive essay workshops.",
+          "One-on-one mentorship from alumni studying at global universities."
+        ],
+        documents: [
+          "Grades 9–11 transcripts, personal essay, and household income declaration."
+        ],
+        instructions: "Connect with official EducationUSA advising resources in Ethiopia to verify current cohort intake dates."
+      },
+      {
+        id: "opp-08",
+        featured: false,
+        isSample: true,
+        title: "Mastercard Foundation Scholars Network Pathway (Sample)",
+        organization: "Global Scholars University Consortium",
+        country: "Multi-Country",
+        category: "Scholarship",
+        educationLevel: "Undergraduate",
+        ageGroup: "18-24",
+        ageText: "Ages 17–24",
+        fundingType: "Fully Funded",
+        trackTag: "Need-Based Scholarships",
+        deadline: "2027-01-12",
+        lastVerified: "2026-11-29",
+        sourceName: "Mastercard Foundation Scholars Program Portal",
+        officialUrl: "https://mastercardfdn.org/all/scholars/",
+        shortDesc: "Holistic fully funded undergraduate and master's scholarships for academically talented young leaders from Africa committed to giving back.",
+        fullDesc: "This demonstration card highlights comprehensive leadership-focused scholarships supporting African students across partner universities in Africa, North America, and Europe.",
+        eligibility: [
+          "Citizen/resident of an African country including Ethiopia.",
+          "Strong academic record, leadership potential, and demonstrated financial need."
+        ],
+        benefits: [
+          "Full tuition, accommodation, books, travel, and leadership transition support."
+        ],
+        documents: [
+          "Partner university admission application, transcripts, and leadership essays."
+        ],
+        instructions: "Visit the official Mastercard Foundation Scholars Program directory to view participating universities and apply directly to each partner institution."
+      },
+      {
+        id: "opp-09",
+        featured: false,
+        isSample: true,
+        title: "Commonwealth & Chevening Graduate Leadership Award (Sample)",
+        organization: "International Postgraduate Trust",
+        country: "United Kingdom",
+        category: "Scholarship",
+        educationLevel: "Graduate",
+        ageGroup: "22+",
+        ageText: "Ages 22+ (Bachelor's Graduates)",
+        fundingType: "Fully Funded",
+        trackTag: "Graduate Scholarships",
+        deadline: "2026-11-05",
+        lastVerified: "2026-11-15",
+        sourceName: "Chevening Official Website",
+        officialUrl: "https://www.chevening.org",
+        shortDesc: "Fully funded one-year Master's degree scholarships in the UK for emerging leaders with strong academic backgrounds and work/volunteer experience.",
+        fullDesc: "Included intentionally with a past deadline to demonstrate how Hayo Scholarship Spots clearly flags expired cycles so students plan ahead for the next annual intake.",
+        eligibility: [
+          "Hold an undergraduate degree enabling entry into a UK Master's program.",
+          "Meet minimum leadership/work experience requirements."
+        ],
+        benefits: [
+          "Full university tuition, monthly stipend, return airfare, and arrival allowance."
+        ],
+        documents: [
+          "University degree transcripts, 4 leadership essays, and 2 references."
+        ],
+        instructions: "This cycle is marked expired for demonstration. Bookmark it to prepare early for the next annual opening."
+      },
+      {
+        id: "opp-10",
+        featured: false,
+        isSample: true,
+        title: "Global Youth Civic Leadership & Sustainability Summit (Sample)",
+        organization: "Youth Climate & Leadership Forum",
+        country: "Switzerland",
+        category: "Leadership Program",
+        educationLevel: "All Levels",
+        ageGroup: "18-24",
+        ageText: "Ages 18–25",
+        fundingType: "Partially Funded",
+        trackTag: "International Scholarships",
+        deadline: "2027-03-25",
+        lastVerified: "2026-12-01",
+        sourceName: "UN Youth Envoy Information Hub",
+        officialUrl: "https://www.un.org/youthenvoy/",
+        shortDesc: "A 7-day international policy and youth leadership forum focused on sustainable development, social entrepreneurship, and public speaking.",
+        fullDesc: "This sample opportunity showcases youth leadership conferences offering partial and full travel fellowships for delegates presenting community impact initiatives.",
+        eligibility: [
+          "Young leaders aged 18–25 leading or participating in community/environmental projects."
+        ],
+        benefits: [
+          "Conference pass, accommodation, and partial travel grants for selected delegates."
+        ],
+        documents: [
+          "Project impact summary (400 words) and short video introduction."
+        ],
+        instructions: "Review delegate funding tiers carefully on the official organizer website before applying."
+      },
+      {
+        id: "opp-11",
+        featured: false,
+        isSample: true,
+        title: "Open Global Online University Readiness & Data Science Track (Sample)",
+        organization: "edX & Open University Consortium",
+        country: "Online / Global",
+        category: "Online Course",
+        educationLevel: "All Levels",
+        ageGroup: "14-18",
+        ageText: "Ages 14+ (Open Access)",
+        fundingType: "Free Program",
+        trackTag: "International Scholarships",
+        deadline: "2027-06-30",
+        lastVerified: "2026-12-04",
+        sourceName: "edX Financial Assistance Portal",
+        officialUrl: "https://www.edx.org",
+        shortDesc: "Self-paced university-level courses in academic writing, calculus, and data science with financial assistance available for verified certificates.",
+        fullDesc: "Demonstrates how students anywhere can build verifiable academic skills online at zero cost while preparing competitive scholarship portfolios.",
+        eligibility: [
+          "Open to all secondary and university students worldwide with internet access."
+        ],
+        benefits: [
+          "Free audit access to world-class lectures and up to 90% financial aid on certificates."
+        ],
+        documents: [
+          "Short financial assistance application statement (150 words)."
+        ],
+        instructions: "Enroll in the audit track on edX and submit the financial assistance form if you need a verified certificate."
+      },
+      {
+        id: "opp-12",
+        featured: false,
+        isSample: true,
+        title: "International Digital Literacy & Peer Tutoring Corps (Sample)",
+        organization: "Global Student Service Network",
+        country: "Online / Global",
+        category: "Volunteer Opportunity",
+        educationLevel: "High School",
+        ageGroup: "14-18",
+        ageText: "Ages 15–20",
+        fundingType: "Free Program",
+        trackTag: "High School Scholarships",
+        deadline: "2027-04-15",
+        lastVerified: "2026-12-02",
+        sourceName: "UN Volunteers Youth Portal",
+        officialUrl: "https://www.unv.org",
+        shortDesc: "Structured virtual volunteering program where high school and university students mentor peers in English, coding, and digital literacy.",
+        fullDesc: "Highlights service-learning opportunities that strengthen students' leadership experience and community impact records for future scholarship applications.",
+        eligibility: [
+          "Students aged 15–20 able to commit 3–4 hours per week for 10 weeks."
+        ],
+        benefits: [
+          "Official service hours verification letter and global peer leadership network."
+        ],
+        documents: [
+          "Volunteer interest form and brief safeguarding orientation."
+        ],
+        instructions: "Explore youth volunteering pathways via official volunteer portals and confirm time-zone compatibility."
+      }
+    ];
+
+    /* ========================================================================
+       2. SCHOLARSHIP DISCOVERY TRACKS (8 CARDS) & CATEGORIES (10 CARDS)
+       ======================================================================== */
+    const SCHOLARSHIP_TRACKS = [
+      { title: "High School Scholarships", icon: "fa-school", desc: "Boarding school, IB diploma, and secondary exchange funding for ages 14–18.", filterType: "level", filterValue: "High School" },
+      { title: "Undergraduate Scholarships", icon: "fa-user-graduate", desc: "Full and partial Bachelor's degree scholarships at international universities.", filterType: "level", filterValue: "Undergraduate" },
+      { title: "Graduate Scholarships", icon: "fa-graduation-cap", desc: "Master's and doctoral fellowships for university graduates.", filterType: "level", filterValue: "Graduate" },
+      { title: "Fully Funded Scholarships", icon: "fa-circle-check", desc: "Programs covering 100% of tuition, housing, travel, and living stipends.", filterType: "funded", filterValue: "true" },
+      { title: "Need-Based Scholarships", icon: "fa-hand-holding-heart", desc: "Financial aid awarded according to family financial circumstances.", filterType: "keyword", filterValue: "Need" },
+      { title: "Merit-Based Scholarships", icon: "fa-trophy", desc: "Awards recognizing outstanding grades, STEM olympiads, and leadership.", filterType: "keyword", filterValue: "Merit" },
+      { title: "International Scholarships", icon: "fa-earth-americas", desc: "Cross-border scholarships welcoming applicants from around the world.", filterType: "keyword", filterValue: "International" },
+      { title: "Ethiopian Student Opportunities", icon: "fa-landmark", desc: "Opportunities explicitly open to or tailored for students in Ethiopia.", filterType: "keyword", filterValue: "Ethiopian" }
+    ];
+
+    const OPPORTUNITY_CATEGORIES = [
+      { title: "Scholarships", categoryValue: "Scholarship", icon: "fa-award", desc: "Full and partial tuition awards for secondary and university study." },
+      { title: "Summer Schools", categoryValue: "Summer School", icon: "fa-sun", desc: "Intensive residential and online academic enrichment institutes." },
+      { title: "Academic Competitions", categoryValue: "Academic Competition", icon: "fa-medal", desc: "Math, science, debate, and essay olympiads worldwide." },
+      { title: "STEM & Technology Programs", categoryValue: "STEM & Technology", icon: "fa-microchip", desc: "AI, coding, robotics, and engineering fellowships." },
+      { title: "Research Programs", categoryValue: "Research Program", icon: "fa-flask-vial", desc: "Faculty-mentored laboratory and scientific research internships." },
+      { title: "International Exchange Programs", categoryValue: "Exchange Program", icon: "fa-plane-departure", desc: "Cultural immersion and semester/year academic exchanges." },
+      { title: "Online Courses & Certificates", categoryValue: "Online Course", icon: "fa-laptop-code", desc: "University-grade MOOCs with financial aid certificates." },
+      { title: "Volunteer Opportunities", categoryValue: "Volunteer Opportunity", icon: "fa-handshake-angle", desc: "Community service and global youth volunteering initiatives." },
+      { title: "Leadership Programs", categoryValue: "Leadership Program", icon: "fa-compass", desc: "Youth summits, civic leadership, and entrepreneurship cohorts." },
+      { title: "University Preparation Programs", categoryValue: "University Preparation", icon: "fa-book-open", desc: "Admissions advising, essay workshops, and test prep cohorts." }
+    ];
+
+    /* ========================================================================
+       3. STUDENT SUCCESS RESOURCES (8 COMPREHENSIVE GUIDES)
+       ======================================================================== */
+    const STUDENT_RESOURCES = [
+      {
+        id: "res-1",
+        icon: "fa-magnifying-glass-location",
+        tag: "Discovery Strategy",
+        title: "How to Find International Scholarships",
+        summary: "Learn how to systematically uncover verified scholarships using official government portals, university aid pages, and early timelines.",
+        sections: [
+          { heading: "1. Start 12 to 18 Months Early", text: "Most international scholarships close 8 to 12 months before the academic year begins. Begin researching in Grade 10 or Grade 11 for undergraduate programs." },
+          { heading: "2. Rely on Official Directories", text: "Prioritize official portals such as EducationUSA, DAAD, Chevening, Commonwealth Scholarships, and direct university financial aid offices rather than unverified social media posts." },
+          { heading: "3. Match Eligibility Before Applying", text: "Check citizenship requirements, minimum GPA, age limits, and whether aid is need-based or merit-based so you focus energy on realistic matches." }
+        ]
+      },
+      {
+        id: "res-2",
+        icon: "fa-pen-nib",
+        tag: "Writing Guide",
+        title: "How to Write a Strong Scholarship Essay",
+        summary: "Structure compelling personal statements that connect your lived experiences, academic curiosity, and future community impact.",
+        sections: [
+          { heading: "1. Show Specific Stories, Not Clichés", text: "Instead of simply stating 'I am passionate about science,' describe a specific problem you investigated, a school project you built, or a challenge you overcame." },
+          { heading: "2. Connect Past, Present, and Future", text: "Selection committees look for coherence: what shaped your interests, what you are doing right now, and how this specific program enables your next step." },
+          { heading: "3. Revise with Feedback", text: "Write an honest first draft, wait 48 hours, trim unnecessary words, and ask a trusted teacher or mentor to check clarity and authenticity." }
+        ]
+      },
+      {
+        id: "res-3",
+        icon: "fa-file-lines",
+        tag: "Portfolio Building",
+        title: "How to Build an Academic CV",
+        summary: "Create a clean, one-to-two page student resume highlighting academic honors, extracurricular leadership, and technical skills.",
+        sections: [
+          { heading: "1. Keep Formatting Clean & Scannable", text: "Use a single-column layout, clear section headings (Education, Honors, Leadership, Projects, Skills), and consistent date formatting." },
+          { heading: "2. Use Action Verbs & Measurable Impact", text: "Write 'Organized weekly peer math tutoring for 35 Grade 9 students' instead of 'Helped with tutoring.'" },
+          { heading: "3. Tailor for Each Program", text: "Place STEM projects and olympiads near the top for technical fellowships, and highlight community leadership for civic awards." }
+        ]
+      },
+      {
+        id: "res-4",
+        icon: "fa-envelope-open",
+        tag: "Recommendations",
+        title: "How to Request Recommendation Letters",
+        summary: "How to choose the right teachers or mentors and give them everything they need to write an enthusiastic letter.",
+        sections: [
+          { heading: "1. Choose Teachers Who Know You Well", text: "A detailed letter from a teacher who taught you recently and saw your growth is far stronger than a generic letter from a distant official." },
+          { heading: "2. Ask At Least 4 Weeks in Advance", text: "Respect your teachers' schedules by requesting recommendations early and sending polite reminders one week before the deadline." },
+          { heading: "3. Provide a 'Brag Sheet'", text: "Share your updated CV, transcript, the scholarship description, and 3 specific classroom moments or projects they can reference." }
+        ]
+      },
+      {
+        id: "res-5",
+        icon: "fa-trophy",
+        tag: "Competitions",
+        title: "How to Prepare for International Competitions",
+        summary: "Proven training habits for mathematics olympiads, science fairs, robotics challenges, and international debate tournaments.",
+        sections: [
+          { heading: "1. Practice With Past Competition Papers", text: "Download archived problems from official olympiad sites and solve them under timed conditions before checking solutions." },
+          { heading: "2. Form a Peer Study Circle", text: "Discussing multiple solution strategies with classmates deepens conceptual mastery and builds teamwork." },
+          { heading: "3. Document Your Process", text: "For science and engineering fairs, maintain a clear lab notebook explaining hypotheses, failures, iterations, and results." }
+        ]
+      },
+      {
+        id: "res-6",
+        icon: "fa-sun",
+        tag: "Summer Programs",
+        title: "How to Apply for Summer Programs",
+        summary: "Navigate pre-college summer institutes, financial aid waivers, and short-answer prompts effectively.",
+        sections: [
+          { heading: "1. Check Financial Aid Policies Early", text: "Many prestigious summer institutes offer full financial aid to international applicants, but aid deadlines are often earlier than general deadlines." },
+          { heading: "2. Highlight Intellectual Curiosity", text: "Summer programs love students who explore topics beyond the textbook through reading, coding, or community initiatives." }
+        ]
+      },
+      {
+        id: "res-7",
+        icon: "fa-university",
+        tag: "Admissions",
+        title: "How to Prepare for University Admissions",
+        summary: "A multi-year roadmap covering grades, standardized testing, extracurricular depth, and balanced university lists.",
+        sections: [
+          { heading: "1. Build a Balanced University List", text: "Include reach, match, and safety universities, paying close attention to each institution's international financial aid policy." },
+          { heading: "2. Depth Over Breadth", text: "Sustained commitment to 2–3 meaningful activities over several years matters far more than joining 10 clubs briefly." }
+        ]
+      },
+      {
+        id: "res-8",
+        icon: "fa-coins",
+        tag: "Financial Aid",
+        title: "How to Find Financial Aid",
+        summary: "Understand need-blind vs. need-aware admissions, external scholarships, and required family financial documentation.",
+        sections: [
+          { heading: "1. Know Key Financial Aid Terms", text: "'Need-blind' means your ability to pay does not affect admission decisions; 'meets 100% of demonstrated need' means the university covers the gap between family contribution and total cost." },
+          { heading: "2. Gather Official Financial Records", text: "Prepare accurate family income statements, tax or employer letters, and asset records well before financial aid deadlines." }
+        ]
+      }
+    ];
+
+    /* ========================================================================
+       4. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
+       ======================================================================== */
+    const STORAGE_KEYS = {
+      BOOKMARKS: "hayo_saved_opportunities_v1",
+      TRACKER: "hayo_application_tracker_v1"
+    };
+
+    let bookmarkedIds = loadFromStorage(STORAGE_KEYS.BOOKMARKS, []);
+    let trackedApps = loadFromStorage(STORAGE_KEYS.TRACKER, [
+      {
+        id: "demo-track-1",
+        title: "Global Youth STEM & Innovation Summer Institute (Sample)",
+        deadline: "2027-02-15",
+        status: "Preparing",
+        notes: "Sample tracker entry: Request math teacher recommendation and finalize 400-word personal essay."
+      }
+    ]);
+
+    function loadFromStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function saveToStorage(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {
+        showToast("Unable to save to browser storage. Check storage permissions.");
+      }
+    }
+
+    /* ========================================================================
+       5. DATE & DEADLINE CALCULATION HELPERS
+       ======================================================================== */
+    function getDeadlineMeta(deadlineStr) {
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const target = new Date(deadlineStr + "T00:00:00");
+      const diffMs = target - today;
+      const daysRemaining = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+
+      let status = "Open";
+      let badgeClass = "badge-status-open";
+      let labelText = `${daysRemaining} days left`;
+
+      if (daysRemaining < 0) {
+        status = "Expired";
+        badgeClass = "badge-status-expired";
+        labelText = `Expired (${Math.abs(daysRemaining)}d ago)`;
+      } else if (daysRemaining === 0) {
+        status = "Closing Soon";
+        badgeClass = "badge-status-soon";
+        labelText = "Closes Today!";
+      } else if (daysRemaining <= 30) {
+        status = "Closing Soon";
+        badgeClass = "badge-status-soon";
+        labelText = `${daysRemaining} days left`;
+      }
+
+      const formattedDate = target.toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "short",
+        day: "numeric"
+      });
+
+      return { daysRemaining, status, badgeClass, labelText, formattedDate };
+    }
+
+    function getFundingBadgeClass(fundingType) {
+      if (fundingType === "Fully Funded") return "badge-funded";
+      if (fundingType === "Free Program") return "badge-free";
+      return "badge-partial";
+    }
+
+    /* ========================================================================
+       6. RENDER OPPORTUNITY CARDS (FEATURED, DIRECTORY, SAVED)
+       ======================================================================== */
+    function createOpportunityCardHTML(opp) {
+      const meta = getDeadlineMeta(opp.deadline);
+      const isBookmarked = bookmarkedIds.includes(opp.id);
+      const fundingClass = getFundingBadgeClass(opp.fundingType);
+
+      return `
+        <article class="opp-card" data-id="${opp.id}">
+          <div>
+            <div class="opp-card-top">
+              <div class="opp-badges">
+                <span class="badge badge-sample" title="Demonstration Example"><i class="fa-solid fa-flask"></i> SAMPLE DATA</span>
+                <span class="badge ${fundingClass}">${opp.fundingType}</span>
+                <span class="badge badge-category">${opp.category}</span>
+              </div>
+              <div class="opp-card-actions-top">
+                <button
+                  type="button"
+                  class="card-icon-action ${isBookmarked ? "bookmarked" : ""}"
+                  onclick="toggleBookmark('${opp.id}')"
+                  title="${isBookmarked ? "Remove Bookmark" : "Save Opportunity"}"
+                  aria-label="Bookmark ${opp.title}"
+                >
+                  <i class="${isBookmarked ? "fa-solid" : "fa-regular"} fa-bookmark"></i>
+                </button>
+                <button
+                  type="button"
+                  class="card-icon-action"
+                  onclick="shareOpportunity('${opp.id}')"
+                  title="Share Opportunity"
+                  aria-label="Share ${opp.title}"
+                >
+                  <i class="fa-solid fa-share-nodes"></i>
+                </button>
+              </div>
+            </div>
+
+            <h3 class="opp-title">${opp.title}</h3>
+            <div class="opp-org">
+              <i class="fa-solid fa-building-columns"></i>
+              <span>${opp.organization}</span>
+            </div>
+
+            <div class="opp-meta">
+              <div class="opp-meta-item" title="Location">
+                <i class="fa-solid fa-location-dot"></i>
+                <span>${opp.country}</span>
+              </div>
+              <div class="opp-meta-item" title="Eligibility">
+                <i class="fa-solid fa-user-check"></i>
+                <span>${opp.ageText}</span>
+              </div>
+              <div class="opp-meta-item" title="Deadline">
+                <i class="fa-regular fa-calendar"></i>
+                <span>${meta.formattedDate}</span>
+              </div>
+              <div class="opp-meta-item">
+                <span class="badge ${meta.badgeClass}">${meta.labelText}</span>
+              </div>
+            </div>
+
+            <p class="opp-desc">${opp.shortDesc}</p>
+          </div>
+
+          <div>
+            <div class="opp-verified-row">
+              <span><i class="fa-solid fa-clock-rotate-left"></i> Verified: ${opp.lastVerified}</span>
+              <span>Source: ${opp.sourceName}</span>
+            </div>
+
+            <div class="opp-card-footer">
+              <button type="button" class="btn btn-outline btn-sm" onclick="openOpportunityModal('${opp.id}')">
+                <i class="fa-solid fa-circle-info"></i> View Details
+              </button>
+              <a
+                href="${opp.officialUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary btn-sm"
+              >
+                Official Portal <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderFeaturedOpportunities() {
+      const container = document.getElementById("featuredGrid");
+      const featured = OPPORTUNITIES_DATA.filter((o) => o.featured);
+      container.innerHTML = featured.map(createOpportunityCardHTML).join("");
+    }
+
+    /* ========================================================================
+       7. ADVANCED SEARCH & FILTER ENGINE
+       ======================================================================== */
+    function populateFilterDropdowns() {
+      const countrySelect = document.getElementById("filterCountry");
+      const categorySelect = document.getElementById("filterCategory");
+
+      const countries = [...new Set(OPPORTUNITIES_DATA.map((o) => o.country))].sort();
+      countries.forEach((c) => {
+        const opt = document.createElement("option");
+        opt.value = c;
+        opt.textContent = c;
+        countrySelect.appendChild(opt);
+      });
+
+      const categories = [...new Set(OPPORTUNITIES_DATA.map((o) => o.category))].sort();
+      categories.forEach((cat) => {
+        const opt = document.createElement("option");
+        opt.value = cat;
+        opt.textContent = cat;
+        categorySelect.appendChild(opt);
+      });
+    }
+
+    function applyFiltersAndRender() {
+      const keyword = document.getElementById("filterKeyword").value.trim().toLowerCase();
+      const country = document.getElementById("filterCountry").value;
+      const category = document.getElementById("filterCategory").value;
+      const level = document.getElementById("filterLevel").value;
+      const age = document.getElementById("filterAge").value;
+      const funding = document.getElementById("filterFunding").value;
+      const status = document.getElementById("filterStatus").value;
+      const onlyFunded = document.getElementById("filterOnlyFunded").checked;
+      const sortBy = document.getElementById("filterSort").value;
+
+      let filtered = OPPORTUNITIES_DATA.filter((opp) => {
+        const deadlineMeta = getDeadlineMeta(opp.deadline);
+
+        if (keyword) {
+          const searchable = `${opp.title} ${opp.organization} ${opp.country} ${opp.category} ${opp.trackTag} ${opp.shortDesc}`.toLowerCase();
+          if (!searchable.includes(keyword)) return false;
+        }
+
+        if (country !== "all" && opp.country !== country) return false;
+        if (category !== "all" && opp.category !== category) return false;
+        if (level !== "all" && opp.educationLevel !== level) return false;
+        if (age !== "all" && opp.ageGroup !== age) return false;
+        if (funding !== "all" && opp.fundingType !== funding) return false;
+        if (onlyFunded && opp.fundingType !== "Fully Funded") return false;
+        if (status !== "all" && deadlineMeta.status !== status) return false;
+
+        return true;
+      });
+
+      // Sorting
+      if (sortBy === "deadline") {
+        filtered.sort((a, b) => new Date(a.deadline) - new Date(b.deadline));
+      } else {
+        filtered.sort((a, b) => new Date(b.lastVerified) - new Date(a.lastVerified));
+      }
+
+      const grid = document.getElementById("directoryGrid");
+      const emptyState = document.getElementById("emptyResults");
+      const counter = document.getElementById("resultsCounter");
+
+      counter.innerHTML = `Showing <strong>${filtered.length}</strong> of <strong>${OPPORTUNITIES_DATA.length}</strong> sample opportunities`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        emptyState.style.display = "block";
+      } else {
+        emptyState.style.display = "none";
+        grid.innerHTML = filtered.map(createOpportunityCardHTML).join("");
+      }
+    }
+
+    function resetAllFilters() {
+      document.getElementById("filterKeyword").value = "";
+      document.getElementById("filterCountry").value = "all";
+      document.getElementById("filterCategory").value = "all";
+      document.getElementById("filterLevel").value = "all";
+      document.getElementById("filterAge").value = "all";
+      document.getElementById("filterFunding").value = "all";
+      document.getElementById("filterStatus").value = "all";
+      document.getElementById("filterOnlyFunded").checked = false;
+      document.getElementById("filterSort").value = "newest";
+      applyFiltersAndRender();
+      showToast("All search filters reset.");
+    }
+
+    function quickFilterCategory(catValue) {
+      resetAllFilters();
+      document.getElementById("filterCategory").value = catValue;
+      applyFiltersAndRender();
+      document.getElementById("directory").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function quickFilterTrack(type, value) {
+      resetAllFilters();
+      if (type === "level") document.getElementById("filterLevel").value = value;
+      if (type === "funded") document.getElementById("filterOnlyFunded").checked = true;
+      if (type === "keyword") document.getElementById("filterKeyword").value = value;
+      applyFiltersAndRender();
+      document.getElementById("directory").scrollIntoView({ behavior: "smooth" });
+    }
+
+    /* ========================================================================
+       8. RENDER DISCOVERY TRACKS, CATEGORIES, DEADLINES & RESOURCES
+       ======================================================================== */
+    function renderDiscoveryAndCategories() {
+      const tracksGrid = document.getElementById("scholarshipTracksGrid");
+      tracksGrid.innerHTML = SCHOLARSHIP_TRACKS.map(
+        (t) => `
+          <div class="cat-card reveal">
+            <div>
+              <div class="cat-icon"><i class="fa-solid ${t.icon}"></i></div>
+              <h3>${t.title}</h3>
+              <p>${t.desc}</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="quickFilterTrack('${t.filterType}', '${t.filterValue}')">
+              Explore Track <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        `
+      ).join("");
+
+      const catGrid = document.getElementById("opportunityCategoriesGrid");
+      catGrid.innerHTML = OPPORTUNITY_CATEGORIES.map(
+        (c) => `
+          <div class="cat-card reveal">
+            <div>
+              <div class="cat-icon"><i class="fa-solid ${c.icon}"></i></div>
+              <h3>${c.title}</h3>
+              <p>${c.desc}</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="quickFilterCategory('${c.categoryValue}')">
+              Explore <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        `
+      ).join("");
+    }
+
+    function renderDeadlinesSection() {
+      const grid = document.getElementById("deadlinesGrid");
+      const sorted = [...OPPORTUNITIES_DATA].sort((a, b) => new Date(a.deadline) - new Date(b.deadline));
+
+      grid.innerHTML = sorted
+        .map((opp) => {
+          const meta = getDeadlineMeta(opp.deadline);
+          let cardClass = "open";
+          let numDisplay = meta.daysRemaining;
+          let unitDisplay = "Days Left";
+          let numColor = "var(--green)";
+
+          if (meta.daysRemaining < 0) {
+            cardClass = "expired";
+            numDisplay = "EXP";
+            unitDisplay = "Closed";
+            numColor = "var(--red)";
+          } else if (meta.daysRemaining <= 30) {
+            cardClass = "urgent";
+            numColor = "var(--amber)";
+          }
+
+          return `
+            <div class="deadline-card ${cardClass} reveal">
+              <div style="min-width:0;">
+                <div style="display:flex; gap:6px; align-items:center; margin-bottom:5px;">
+                  <span class="badge badge-sample">SAMPLE</span>
+                  <span class="badge ${meta.badgeClass}">${meta.status}</span>
+                </div>
+                <h4 style="font-size:0.95rem; margin-bottom:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="${opp.title}">
+                  ${opp.title}
+                </h4>
+                <div style="font-size:0.8rem; color:var(--text-muted);">
+                  <i class="fa-regular fa-calendar"></i> ${meta.formattedDate} &bull; ${opp.country}
+                </div>
+                <button type="button" style="color:var(--royal); font-size:0.8rem; font-weight:600; margin-top:6px;" onclick="openOpportunityModal('${opp.id}')">
+                  View Details &rarr;
+                </button>
+              </div>
+              <div class="countdown-box">
+                <div class="countdown-num" style="color:${numColor};">${numDisplay}</div>
+                <div class="countdown-label">${unitDisplay}</div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function renderResourcesSection() {
+      const grid = document.getElementById("resourcesGrid");
+      grid.innerHTML = STUDENT_RESOURCES.map(
+        (res) => `
+          <article class="resource-card reveal">
+            <div>
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
+                <div class="cat-icon" style="margin:0;"><i class="fa-solid ${res.icon}"></i></div>
+                <span class="badge badge-partial">${res.tag}</span>
+              </div>
+              <h3 style="font-size:1.05rem; margin-bottom:8px;">${res.title}</h3>
+              <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:18px;">${res.summary}</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="openResourceModal('${res.id}')">
+              <i class="fa-solid fa-book-open"></i> Read More
+            </button>
+          </article>
+        `
+      ).join("");
+    }
+
+    /* ========================================================================
+       9. OPPORTUNITY DETAILS MODAL & READER MODAL
+       ======================================================================== */
+    function openOpportunityModal(oppId) {
+      const opp = OPPORTUNITIES_DATA.find((o) => o.id === oppId);
+      if (!opp) return;
+
+      const meta = getDeadlineMeta(opp.deadline);
+      const isBookmarked = bookmarkedIds.includes(opp.id);
+
+      document.getElementById("modalOppBadges").innerHTML = `
+        <span class="badge badge-sample"><i class="fa-solid fa-flask"></i> SAMPLE / DEMO DATA</span>
+        <span class="badge ${getFundingBadgeClass(opp.fundingType)}">${opp.fundingType}</span>
+        <span class="badge badge-category">${opp.category}</span>
+        <span class="badge ${meta.badgeClass}">${meta.labelText}</span>
+      `;
+      document.getElementById("modalOppTitle").textContent = opp.title;
+      document.getElementById("modalOppOrg").innerHTML = `<i class="fa-solid fa-building-columns"></i> ${opp.organization} &bull; ${opp.country}`;
+
+      document.getElementById("modalOppBody").innerHTML = `
+        <div class="transparency-banner" style="margin-bottom:18px;">
+          <i class="fa-solid fa-circle-info"></i>
+          <div style="font-size:0.84rem;">
+            <strong>Verification Reminder:</strong> This card is a demonstration sample. Always confirm exact deadlines, eligibility rules, and application procedures on the official provider website below.
+          </div>
+        </div>
+
+        <div class="detail-grid">
+          <div><strong style="font-size:0.78rem; color:var(--text-subtle); display:block;">COUNTRY / REGION</strong>${opp.country}</div>
+          <div><strong style="font-size:0.78rem; color:var(--text-subtle); display:block;">APPLICATION DEADLINE</strong>${meta.formattedDate} (${meta.labelText})</div>
+          <div><strong style="font-size:0.78rem; color:var(--text-subtle); display:block;">ELIGIBILITY LEVEL &amp; AGE</strong>${opp.educationLevel} &bull; ${opp.ageText}</div>
+          <div><strong style="font-size:0.78rem; color:var(--text-subtle); display:block;">SOURCE &amp; LAST VERIFIED</strong>${opp.sourceName} (${opp.lastVerified})</div>
+        </div>
+
+        <div class="detail-section">
+          <h4><i class="fa-solid fa-align-left" style="color:var(--royal);"></i> Program Overview</h4>
+          <p style="color:var(--text-muted); font-size:0.94rem;">${opp.fullDesc}</p>
+        </div>
+
+        <div class="detail-section">
+          <h4><i class="fa-solid fa-user-check" style="color:var(--royal);"></i> Eligibility Requirements</h4>
+          <ul class="detail-list">${opp.eligibility.map((e) => `<li>${e}</li>`).join("")}</ul>
+        </div>
+
+        <div class="detail-section">
+          <h4><i class="fa-solid fa-gift" style="color:var(--green);"></i> Funding &amp; Benefits</h4>
+          <ul class="detail-list">${opp.benefits.map((b) => `<li>${b}</li>`).join("")}</ul>
+        </div>
+
+        <div class="detail-section">
+          <h4><i class="fa-solid fa-folder-open" style="color:var(--royal);"></i> Required Documents</h4>
+          <ul class="detail-list">${opp.documents.map((d) => `<li>${d}</li>`).join("")}</ul>
+        </div>
+
+        <div class="detail-section" style="margin-bottom:0;">
+          <h4><i class="fa-solid fa-list-ol" style="color:var(--royal);"></i> Application Instructions</h4>
+          <p style="color:var(--text-muted); font-size:0.93rem;">${opp.instructions}</p>
+        </div>
+      `;
+
+      document.getElementById("modalOppFooter").innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="toggleBookmark('${opp.id}'); openOpportunityModal('${opp.id}');">
+            <i class="${isBookmarked ? "fa-solid" : "fa-regular"} fa-bookmark"></i> ${isBookmarked ? "Bookmarked" : "Save Bookmark"}
+          </button>
+          <button type="button" class="btn btn-navy btn-sm" onclick="importToTracker('${opp.id}')">
+            <i class="fa-solid fa-plus"></i> Track Application
+          </button>
+        </div>
+        <a href="${opp.officialUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          Apply on Official Website <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+      `;
+
+      document.getElementById("opportunityModal").classList.add("open");
+    }
+
+    function openResourceModal(resId) {
+      const res = STUDENT_RESOURCES.find((r) => r.id === resId);
+      if (!res) return;
+
+      document.getElementById("readerModalTag").textContent = res.tag;
+      document.getElementById("readerModalTitle").textContent = res.title;
+      document.getElementById("readerModalBody").innerHTML = `
+        <p style="font-size:1rem; color:var(--navy); font-weight:500; margin-bottom:18px;">${res.summary}</p>
+        ${res.sections
+          .map(
+            (s) => `
+            <div style="margin-bottom:16px; background:var(--bg-gray); padding:16px; border-radius:var(--radius-md);">
+              <h4 style="font-size:1rem; margin-bottom:6px; color:var(--navy);">${s.heading}</h4>
+              <p style="font-size:0.93rem;">${s.text}</p>
+            </div>
+          `
+          )
+          .join("")}
+      `;
+      document.getElementById("readerModal").classList.add("open");
+    }
+
+    function openLegalModal(type) {
+      const isPrivacy = type === "privacy";
+      document.getElementById("readerModalTag").textContent = "Platform Policy";
+      document.getElementById("readerModalTitle").textContent = isPrivacy ? "Privacy Policy" : "Terms & Conditions";
+      document.getElementById("readerModalBody").innerHTML = isPrivacy
+        ? `<p style="margin-bottom:12px;"><strong>Local-First Privacy:</strong> Hayo Scholarship Spots does not collect or transmit your personal application tracker notes or saved bookmarks to any external server. All saved items remain strictly inside your browser's localStorage on your device.</p>
+           <p><strong>External Links:</strong> Clicking 'Apply on Official Website' opens third-party educational portals governed by their own privacy policies.</p>`
+        : `<p style="margin-bottom:12px;"><strong>Informational &amp; Demonstration Use:</strong> Hayo Scholarship Spots is an educational discovery directory. Entries marked [SAMPLE DATA] are demonstration examples.</p>
+           <p><strong>No Guarantee of Admission or Funding:</strong> Hayo Scholarship Spots does not award scholarships, charge application fees, or guarantee admission. Students must verify all details directly with the official program provider.</p>`;
+      document.getElementById("readerModal").classList.add("open");
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.remove("open");
+    }
+
+    /* ========================================================================
+       10. BOOKMARKS & WEB SHARE FUNCTIONALITY
+       ======================================================================== */
+    function toggleBookmark(oppId) {
+      const idx = bookmarkedIds.indexOf(oppId);
+      if (idx > -1) {
+        bookmarkedIds.splice(idx, 1);
+        showToast("Removed from Saved Opportunities.");
+      } else {
+        bookmarkedIds.push(oppId);
+        showToast("Saved to your Bookmarks!");
+      }
+      saveToStorage(STORAGE_KEYS.BOOKMARKS, bookmarkedIds);
+      renderFeaturedOpportunities();
+      applyFiltersAndRender();
+      renderSavedSection();
+    }
+
+    function renderSavedSection() {
+      const savedGrid = document.getElementById("savedGrid");
+      const emptySaved = document.getElementById("emptySavedState");
+      const countBadges = [
+        document.getElementById("navBookmarkCount"),
+        document.getElementById("statSavedHero")
+      ];
+
+      countBadges.forEach((el) => {
+        if (el) el.textContent = bookmarkedIds.length;
+      });
+
+      const savedItems = OPPORTUNITIES_DATA.filter((o) => bookmarkedIds.includes(o.id));
+      if (savedItems.length === 0) {
+        savedGrid.innerHTML = "";
+        emptySaved.style.display = "block";
+      } else {
+        emptySaved.style.display = "none";
+        savedGrid.innerHTML = savedItems.map(createOpportunityCardHTML).join("");
+      }
+    }
+
+    async function shareOpportunity(oppId) {
+      const opp = OPPORTUNITIES_DATA.find((o) => o.id === oppId);
+      if (!opp) return;
+
+      const shareText = `${opp.title} (${opp.fundingType}) — Explore on Hayo Scholarship Spots: ${opp.officialUrl}`;
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: opp.title,
+            text: shareText,
+            url: opp.officialUrl
+          });
+          return;
+        } catch (err) {
+          // User cancelled or share unavailable; fall through to clipboard
+        }
+      }
+
+      // Clipboard fallback
+      const tempInput = document.createElement("textarea");
+      tempInput.value = shareText;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand("copy");
+        showToast("Opportunity details & official link copied to clipboard!");
+      } catch (e) {
+        showToast("Official link: " + opp.officialUrl);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    /* ========================================================================
+       11. STUDENT APPLICATION TRACKER (CRUD + LOCALSTORAGE)
+       ======================================================================== */
+    function renderTrackerList() {
+      const filterStatus = document.getElementById("trackerFilterStatus").value;
+      const container = document.getElementById("trackerListContainer");
+      document.getElementById("trackerCount").textContent = trackedApps.length;
+
+      const list = filterStatus === "all"
+        ? trackedApps
+        : trackedApps.filter((item) => item.status === filterStatus);
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state" style="padding:32px 16px;">
+            <i class="fa-solid fa-clipboard-list" style="font-size:2rem;"></i>
+            <h4>No Tracked Applications Found</h4>
+            <p style="color:var(--text-muted); font-size:0.88rem; margin-top:4px;">
+              Add an opportunity using the form on the left or click "Track Application" inside any opportunity modal.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = list
+        .map((item) => {
+          const meta = getDeadlineMeta(item.deadline);
+          return `
+            <div class="tracker-item">
+              <div class="tracker-item-header">
+                <div>
+                  <h4 style="font-size:1rem; margin-bottom:4px;">${escapeHTML(item.title)}</h4>
+                  <div style="font-size:0.82rem; color:var(--text-muted);">
+                    <i class="fa-regular fa-calendar"></i> Deadline: <strong>${meta.formattedDate}</strong> (${meta.labelText})
+                  </div>
+                </div>
+                <span class="status-pill status-${item.status}">${item.status}</span>
+              </div>
+
+              ${item.notes ? `<p style="font-size:0.88rem; color:var(--text-main); background:var(--white); padding:10px 12px; border-radius:var(--radius-sm); border:1px solid var(--border-color);">${escapeHTML(item.notes)}</p>` : ""}
+
+              <div style="display:flex; gap:8px; justify-content:flex-end;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="editTrackedApp('${item.id}')">
+                  <i class="fa-solid fa-pen"></i> Edit
+                </button>
+                <button type="button" class="btn btn-outline btn-sm" style="color:var(--red);" onclick="deleteTrackedApp('${item.id}')">
+                  <i class="fa-solid fa-trash"></i> Delete
+                </button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function importToTracker(oppId) {
+      const opp = OPPORTUNITIES_DATA.find((o) => o.id === oppId);
+      if (!opp) return;
+
+      const exists = trackedApps.some((t) => t.title === opp.title);
+      if (exists) {
+        closeModal("opportunityModal");
+        document.getElementById("tracker").scrollIntoView({ behavior: "smooth" });
+        showToast("This opportunity is already in your Application Tracker.");
+        return;
+      }
+
+      trackedApps.unshift({
+        id: "track-" + Date.now(),
+        title: opp.title,
+        deadline: opp.deadline,
+        status: "Interested",
+        notes: `Source: ${opp.sourceName}. Verify documents: ${opp.documents[0]}`
+      });
+      saveToStorage(STORAGE_KEYS.TRACKER, trackedApps);
+      renderTrackerList();
+      closeModal("opportunityModal");
+      document.getElementById("tracker").scrollIntoView({ behavior: "smooth" });
+      showToast("Added to your Application Tracker!");
+    }
+
+    function editTrackedApp(id) {
+      const item = trackedApps.find((t) => t.id === id);
+      if (!item) return;
+
+      document.getElementById("trackerEditId").value = item.id;
+      document.getElementById("trackTitle").value = item.title;
+      document.getElementById("trackDeadline").value = item.deadline;
+      document.getElementById("trackStatus").value = item.status;
+      document.getElementById("trackNotes").value = item.notes || "";
+
+      document.getElementById("trackerFormHeading").innerHTML = `<i class="fa-solid fa-pen-to-square" style="color:var(--royal);"></i> Edit Tracked Application`;
+      document.getElementById("trackerSubmitBtn").innerHTML = `<i class="fa-solid fa-check"></i> Update Entry`;
+      document.getElementById("trackerCancelEditBtn").style.display = "inline-flex";
+      document.getElementById("trackTitle").focus();
+    }
+
+    function resetTrackerForm() {
+      document.getElementById("trackerForm").reset();
+      document.getElementById("trackerEditId").value = "";
+      document.getElementById("trackerFormHeading").innerHTML = `<i class="fa-solid fa-plus-circle" style="color:var(--royal);"></i> Add Application to Track`;
+      document.getElementById("trackerSubmitBtn").innerHTML = `<i class="fa-solid fa-floppy-disk"></i> Save to Tracker`;
+      document.getElementById("trackerCancelEditBtn").style.display = "none";
+    }
+
+    function deleteTrackedApp(id) {
+      trackedApps = trackedApps.filter((t) => t.id !== id);
+      saveToStorage(STORAGE_KEYS.TRACKER, trackedApps);
+      renderTrackerList();
+      showToast("Removed from Application Tracker.");
+    }
+
+    /* ========================================================================
+       12. UTILITIES: TOAST, XSS ESCAPE, SCROLL SPY & REVEAL
+       ======================================================================== */
+    function escapeHTML(str) {
+      const div = document.createElement("div");
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function showToast(message) {
+      const container = document.getElementById("toastContainer");
+      const toast = document.createElement("div");
+      toast.className = "toast";
+      toast.innerHTML = `<i class="fa-solid fa-circle-check" style="color:var(--gold);"></i> <span>${escapeHTML(message)}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateY(8px)";
+        setTimeout(() => toast.remove(), 250);
+      }, 3200);
+    }
+
+    function initScrollObservers() {
+      // Reveal animations
+      const revealEls = document.querySelectorAll(".reveal");
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      revealEls.forEach((el) => revealObserver.observe(el));
+
+      // Sticky shadow, back-to-top & active nav spy
+      const navbar = document.getElementById("navbar");
+      const backToTopBtn = document.getElementById("backToTopBtn");
+      const navLinks = document.querySelectorAll("#desktopNav .nav-link");
+      const sections = ["home", "directory", "categories", "resources", "about", "contact"]
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
+
+      window.addEventListener("scroll", () => {
+        const y = window.scrollY;
+        navbar.classList.toggle("scrolled", y > 20);
+        backToTopBtn.classList.toggle("show", y > 450);
+
+        let currentId = "home";
+        sections.forEach((sec) => {
+          if (y >= sec.offsetTop - 130) {
+            currentId = sec.id;
+          }
+        });
+
+        navLinks.forEach((link) => {
+          const href = link.getAttribute("href").replace("#", "");
+          link.classList.toggle("active", href === currentId);
+        });
+      });
+    }
+
+    /* ========================================================================
+       13. EVENT LISTENERS & INITIALIZATION
+       ======================================================================== */
+    document.addEventListener("DOMContentLoaded", () => {
+      // Dynamic counters
+      document.getElementById("statTotalOpps").textContent = OPPORTUNITIES_DATA.length;
+      document.getElementById("statFullyFunded").textContent = OPPORTUNITIES_DATA.filter(
+        (o) => o.fundingType === "Fully Funded"
+      ).length;
+      document.getElementById("footerYear").textContent = new Date().getFullYear();
+
+      // Render initial views
+      populateFilterDropdowns();
+      renderFeaturedOpportunities();
+      applyFiltersAndRender();
+      renderDiscoveryAndCategories();
+      renderDeadlinesSection();
+      renderResourcesSection();
+      renderSavedSection();
+      renderTrackerList();
+      initScrollObservers();
+
+      // Mobile Menu Toggle
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const mobileMenu = document.getElementById("mobileMenu");
+      mobileMenuBtn.addEventListener("click", () => {
+        const isOpen = mobileMenu.classList.toggle("open");
+        mobileMenuBtn.setAttribute("aria-expanded", String(isOpen));
+        mobileMenuBtn.innerHTML = isOpen
+          ? '<i class="fa-solid fa-xmark"></i>'
+          : '<i class="fa-solid fa-bars"></i>';
+      });
+
+      mobileMenu.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileMenu.classList.remove("open");
+          mobileMenuBtn.setAttribute("aria-expanded", "false");
+          mobileMenuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+        });
+      });
+
+      // Nav Search Icon focuses Hero Search
+      document.getElementById("navSearchBtn").addEventListener("click", () => {
+        document.getElementById("heroSearchInput").scrollIntoView({ behavior: "smooth", block: "center" });
+        setTimeout(() => document.getElementById("heroSearchInput").focus(), 300);
+      });
+
+      // Hero Search Form connects directly to Directory Filter
+      document.getElementById("heroSearchForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const val = document.getElementById("heroSearchInput").value.trim();
+        document.getElementById("filterKeyword").value = val;
+        applyFiltersAndRender();
+        document.getElementById("directory").scrollIntoView({ behavior: "smooth" });
+      });
+
+      // Live Directory Filter Listeners
+      ["filterKeyword", "filterCountry", "filterCategory", "filterLevel", "filterAge", "filterFunding", "filterStatus", "filterSort"].forEach((id) => {
+        const el = document.getElementById(id);
+        el.addEventListener(id === "filterKeyword" ? "input" : "change", applyFiltersAndRender);
+      });
+      document.getElementById("filterOnlyFunded").addEventListener("change", applyFiltersAndRender);
+      document.getElementById("resetFiltersBtn").addEventListener("click", resetAllFilters);
+
+      // Application Tracker Form Submit
+      document.getElementById("trackerForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const editId = document.getElementById("trackerEditId").value;
+        const title = document.getElementById("trackTitle").value.trim();
+        const deadline = document.getElementById("trackDeadline").value;
+        const status = document.getElementById("trackStatus").value;
+        const notes = document.getElementById("trackNotes").value.trim();
+
+        if (!title || !deadline) {
+          showToast("Please provide both an opportunity title and deadline.");
+          return;
+        }
+
+        if (editId) {
+          trackedApps = trackedApps.map((item) =>
+            item.id === editId ? { ...item, title, deadline, status, notes } : item
+          );
+          showToast("Tracked application updated.");
+        } else {
+          trackedApps.unshift({
+            id: "track-" + Date.now(),
+            title,
+            deadline,
+            status,
+            notes
+          });
+          showToast("New application added to your local tracker.");
+        }
+
+        saveToStorage(STORAGE_KEYS.TRACKER, trackedApps);
+        resetTrackerForm();
+        renderTrackerList();
+      });
+
+      document.getElementById("trackerCancelEditBtn").addEventListener("click", resetTrackerForm);
+      document.getElementById("trackerFilterStatus").addEventListener("change", renderTrackerList);
+
+      // Clear all bookmarks
+      document.getElementById("clearBookmarksBtn").addEventListener("click", () => {
+        if (bookmarkedIds.length === 0) return;
+        bookmarkedIds = [];
+        saveToStorage(STORAGE_KEYS.BOOKMARKS, bookmarkedIds);
+        renderFeaturedOpportunities();
+        applyFiltersAndRender();
+        renderSavedSection();
+        showToast("All saved bookmarks cleared.");
+      });
+
+      // Community Submission Form
+      document.getElementById("communityForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const title = document.getElementById("commOppTitle").value.trim();
+        const org = document.getElementById("commOrg").value.trim();
+        const url = document.getElementById("commUrl").value.trim();
+        const notes = document.getElementById("commNotes").value.trim();
+        const feedback = document.getElementById("communityFeedback");
+
+        if (!title || !org || !url || !notes) {
+          feedback.innerHTML = `<div class="transparency-banner" style="margin:0; border-left-color:var(--red); background:var(--red-soft);">
+            <i class="fa-solid fa-circle-exclamation" style="color:var(--red);"></i>
+            <span>Please complete all required fields and provide a valid https:// official URL.</span>
+          </div>`;
+          return;
+        }
+
+        feedback.innerHTML = `
+          <div class="storage-note" style="background:var(--green-soft); border:1px solid rgba(22,163,106,0.3); margin:0; align-items:flex-start;">
+            <i class="fa-solid fa-circle-check" style="color:var(--green); margin-top:3px;"></i>
+            <div>
+              <strong>Submission Validated (Preview Mode):</strong> Thank you for sharing <em>${escapeHTML(title)}</em> (${escapeHTML(org)}).
+              <br/><span style="font-size:0.8rem; color:var(--text-muted);">Note: Submissions require editorial verification before publication. Since this is a client-side demo without a backend database, your preview is confirmed locally.</span>
+            </div>
+          </div>
+        `;
+        e.target.reset();
+        showToast("Community submission preview generated!");
+      });
+
+      // Contact Form Validation
+      document.getElementById("contactForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("contactName").value.trim();
+        const email = document.getElementById("contactEmail").value.trim();
+        const subject = document.getElementById("contactSubject").value.trim();
+        const message = document.getElementById("contactMessage").value.trim();
+        const feedback = document.getElementById("contactFeedback");
+
+        const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        if (!name || !emailValid || !subject || message.length < 15) {
+          feedback.innerHTML = `
+            <div class="transparency-banner" style="margin:0; border-left-color:var(--red); background:var(--red-soft);">
+              <i class="fa-solid fa-circle-exclamation" style="color:var(--red);"></i>
+              <span>Please enter your name, a valid email address, a subject, and a message of at least 15 characters.</span>
+            </div>
+          `;
+          return;
+        }
+
+        feedback.innerHTML = `
+          <div class="storage-note" style="background:var(--royal-soft); border:1px solid rgba(37,99,235,0.25); margin:0; align-items:flex-start;">
+            <i class="fa-solid fa-circle-check" style="color:var(--royal); margin-top:3px;"></i>
+            <div>
+              <strong>Form Validation Passed:</strong> Thank you, <strong>${escapeHTML(name)}</strong>! Your inquiry regarding <em>"${escapeHTML(subject)}"</em> has been validated.
+              <br/><span style="font-size:0.8rem; color:var(--text-muted);">Reminder: As a standalone frontend HTML application, no email was transmitted over the network. Connect a backend endpoint or form service to enable live delivery.</span>
+            </div>
+          </div>
+        `;
+        e.target.reset();
+        showToast("Contact message validated!");
+      });
+
+      // Back to top button
+      document.getElementById("backToTopBtn").addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      // Close modals on backdrop click or Escape key
+      document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
+        backdrop.addEventListener("click", (e) => {
+          if (e.target === backdrop) backdrop.classList.remove("open");
+        });
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          document.querySelectorAll(".modal-backdrop.open").forEach((m) => m.classList.remove("open"));
+        }
+      });
+    });
+  </script>
+</body>
+</html>
